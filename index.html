@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Driving: good roads, camera warnings and CarPlay</title>
+<meta name="description" content="An iPhone app that finds good driving roads, warns about speed cameras and shows every turn live on CarPlay.">
+<meta name="theme-color" content="#242327">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="slight" viewBox="0 0 24 24"><path d="M4 20 20 4M9 4h11v11"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 19v-5a4 4 0 0 1 4-4h14M15 4l6 6-6 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M21 19v-5a4 4 0 0 0-4-4H3M9 4l-6 6 6 6"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 4h8l1.6 2.6H21A2 2 0 0 1 23 8.600v9.400a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8.600a2 2 0 0 1 2-2h3.400zM12 8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.400a2.600 2.600 0 1 1 0 5.200 2.600 2.600 0 0 1 0-5.200z"/></symbol>
+  <symbol id="fuel" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16h1v2H3v-2h1zm2.500.500v5h6v-5z"/><path stroke-width="2" d="M15 13h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 0 3 0V9l-3.500-3.500"/></symbol>
+  <symbol id="nofuel" viewBox="0 0 24 24"><use href="#fuel"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3"/><path fill="currentColor" stroke="none" d="M5 3h5v4H5zm5 4h5v4h-5zm5-4h5v4h-5zM5 11h5v3H5zm10 0h5v3h-5z"/><path stroke-width="1.600" d="M5 3h15v11H5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="7" r="5" fill="currentColor"/><path d="M12 12v10"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14.500-3.500L21 10M21 4v6h-6M20 13a8 8 0 0 1-14.500 3.500L3 14M3 20v-6h6"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.500" fill="currentColor"/><circle cx="19" cy="19" r="2.500" fill="currentColor"/><path d="M5 8c0 7 14 2 14 8"/></symbol>
+  <symbol id="waves" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a5.600 5.600 0 0 0 0 8M16 8a5.600 5.600 0 0 1 0 8M4.500 4.500a10.600 10.600 0 0 0 0 15M19.500 4.500a10.600 10.600 0 0 1 0 15"/></symbol>
+  <symbol id="nowhere" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4 4 11l7 2 2 7z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l7.500 19L12 16.500 4.500 21z"/></symbol>
+</svg>
+
+<main>
+  <svg id="road" aria-hidden="true"><path class="casing"/><path class="way"/><path class="driven"/></svg>
+  <div id="car" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></div>
+
+  <section id="start" data-next="Start">
+    <div class="lead">
+      <div class="brand"><img src="img/icon.png" alt="" width="46" height="46">My Driving</div>
+      <h1>Take the better road there</h1>
+      <p>My Driving is an iPhone app for people who like to drive. It works the good roads into your route, warns you about speed cameras, and shows every turn live on CarPlay.</p>
+      <p>Scroll to drive the tour. The card in the corner works like the one in the car.</p>
+    </div>
+    <img class="phone" src="img/drive-red.webp" width="640" height="1391" alt="The app during a drive: a red banner warns of a camera ahead at 46 mph in a 35 zone, with the next turn below it.">
+  </section>
+
+  <section id="find" data-next="Find a place" data-turn="right">
+    <div class="split">
+      <div class="lead">
+        <h2>Type a name and go</h2>
+        <p>Results show up as you type, nearest first, because the list of places is stored on the phone. Look for a shop, “coffee”, a corner like “Sunset &amp; Western”, or a street address. Addresses it doesn’t know can be looked up online.</p>
+        <p>Every result has its own Go button, so directions start with one tap.</p>
+      </div>
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/search.webp" width="640" height="1391" alt="Search results for coffee, each with a distance and a Go button."></figure>
+        <figure><img class="phone" loading="lazy" src="img/map-dark.webp" width="640" height="1391" alt="The map of Los Angeles with speed cameras as colored dots."></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="roads" data-next="Good roads" data-turn="slight">
+    <div class="split">
+      <figure><img class="phone" id="trip" loading="lazy" src="img/enthusiast.webp" width="640" height="1391" alt="The enthusiast route from Griffith Observatory to Malibu Pier, winding through the canyons."></figure>
+      <div class="lead">
+        <h2>Same two places, better way between them</h2>
+        <p>A regular route is the quickest. An enthusiast route looks for good driving roads along the way, adds the ones worth the detour, and tells you what they cost in minutes.</p>
+        <div class="segments" id="kind" role="group" aria-label="Kind of route">
+          <button aria-pressed="false" data-trip="regular">Regular</button><button aria-pressed="true" data-trip="enthusiast">Enthusiast</button>
+        </div>
+        <div class="numbers" aria-live="polite">
+          <div><b id="time">1 hr, 24 min</b><span>driving time</span></div>
+          <div><b id="miles">46 mi</b><span>distance</span></div>
+          <div><b id="seen">4</b><span>cameras</span></div>
+        </div>
+        <p id="why">31 more minutes for Western Canyon Road, Mulholland Highway, Stunt Road, Saddle Peak Road, Tuna Canyon Road and Pacific Coast Highway.</p>
+        <p>It knows 495 roads from Orange County to the Bay Area, among them Ortega Highway, Decker Road, Angeles Crest, Skyline Boulevard and Mount Umunhum. Roads that are closed right now are left out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="routes" data-next="Saved routes" data-turn="left">
+    <div class="split">
+      <div class="lead">
+        <h2>Build it once, drive it whenever</h2>
+        <p>String together shops, places and cross streets, drag them into order, and save the route under a name. After that it is one tap from the Routes tab, or from the car.</p>
+        <p>The roads between your stops are worked out fresh each time, so a saved route never goes out of date.</p>
+      </div>
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/routes.webp" width="640" height="1391" alt="Three saved routes, each with a Go button."></figure>
+        <figure><img class="phone" loading="lazy" src="img/planner.webp" width="640" height="1391" alt="The route planner with two stops and an enthusiast route of 46 miles."></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="cameras" data-next="Speed cameras" data-turn="slight">
+    <div class="split">
+      <div>
+        <div class="lead">
+          <h2>Red until you slow down</h2>
+          <p>Near a camera, the banner shows your speed beside the limit. Over the limit it is red and the warning sound repeats. At or under the limit it turns green, plays a softer sound once, and goes quiet. Try it:</p>
+        </div>
+        <div class="banner over" id="banner">
+          <svg class="icon"><use href="#camera"/></svg>
+          <div class="where"><b>600 ft</b>Blossom Hill Rd</div>
+          <div class="now"><b id="mph">46</b>mph</div>
+          <div class="sign"><small>LIMIT</small>35</div>
+        </div>
+        <label class="speed"><span id="hears">The warning sound repeats</span><input id="speed" type="range" min="20" max="60" value="46" aria-label="Your speed in miles per hour"></label>
+        <ul class="kinds">
+          <li style="--c:#DC2626"><i></i><span><b>Issuing tickets.</b> Shows the speed it starts to cite at.</span></li>
+          <li style="--c:#E8590C"><i></i><span><b>Warning period.</b> New cameras only send warnings at first.</span></li>
+          <li style="--c:#E2559C"><i></i><span><b>Under construction.</b> Left out of warnings unless you want them.</span></li>
+        </ul>
+      </div>
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/cameras.webp" width="640" height="1391" alt="The list of all 241 speed cameras in California, nearest first."></figure>
+        <figure><img class="phone" loading="lazy" src="img/detail.webp" width="640" height="1391" alt="Details of the Franklin Ave camera: limit 35, cites at 46 mph and up."></figure>
+      </div>
+    </div>
+    <p style="margin-top:44px">241 cameras in Los Angeles, Long Beach, Glendale, Malibu, San José, San Francisco and Oakland, as of December 2026. Pull down on the list to get the latest from the Los Angeles Department of Transportation.</p>
+  </section>
+
+  <section id="drive" data-next="On the way" data-turn="right">
+    <div class="lead">
+      <h2>Tells you 800 feet before the turn, every time</h2>
+      <p>Directions are spoken as a navigation prompt over your music, at the same distance whatever your speed. Freeways come with their direction, so you hear “CA-85 North” and not just “CA-85”.</p>
+    </div>
+    <div class="phones">
+      <figure><img class="phone" loading="lazy" src="img/drive-red.webp" width="640" height="1391" alt="Red camera banner at 46 mph."><figcaption><b>Too fast</b>Red, and the sound keeps going.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/drive-green.webp" width="640" height="1391" alt="Green camera banner at 32 mph."><figcaption><b>Slowed down</b>Green, one short sound, then quiet.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/gas.webp" width="640" height="1391" alt="An ARCO station added as the next stop, 2 minutes extra."><figcaption><b>Gas on the way</b>One tap adds a station.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="gas" data-next="Gas stop" data-turn="fuel">
+    <div class="split">
+      <figure><img class="phone" loading="lazy" src="img/settings2.webp" width="640" height="1391" alt="Settings with a switch for each gas brand, CarPlay, and the fines for speeding."></figure>
+      <div class="lead">
+        <h2>A gas button that knows your brands</h2>
+        <p>Tap it during a drive and the best station ahead becomes your next stop, chosen for the least extra time. Tap again to leave it out. The rest of your route stays as it was.</p>
+        <p>Pick which brands it may use:</p>
+        <ul class="brands"><li>76</li><li>ARCO</li><li>Chevron</li><li>Costco Gas</li><li>Mobil</li><li>Shell</li><li>SK</li><li>Valero</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="carplay" data-next="CarPlay" data-turn="slight">
+    <div class="lead">
+      <h2>Live on the CarPlay Dashboard</h2>
+      <p>The live card updates every second, even with the phone locked. It sits beside your map and music, and shows the next turn with the road ahead of you. Pick any moment below to see it on the screen.</p>
+    </div>
+    <div class="screen dash">
+      <div class="rail" aria-hidden="true">9:41<i></i><i></i><i></i></div>
+      <div class="pane" aria-hidden="true">
+        <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#38516d" stroke-width="7"><path d="M-10 70h320M-10 150h320M-10 240h320M-10 320h320M50-10v400M120-10v400M240-10v400"/><path stroke="#4d6a8b" stroke-width="16" d="M180 400V230C180 150 250 120 320 90"/></g><path fill="#1f4a4a" d="M62 82h46v56H62zM132 252h36v56h-36z"/><circle cx="180" cy="290" r="19" fill="#fff"/><path fill="#0A84FF" d="M180 278l9 23-9-5-9 5z"/></svg>
+      </div>
+      <div class="tiles">
+        <div class="tile" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg><svg class="icon"><use href="#line"/></svg></div>
+        <div class="tile" aria-hidden="true"><svg class="icon"><use href="#play"/></svg><svg class="icon"><use href="#skip"/></svg></div>
+        <div id="shown" aria-live="polite"></div>
+      </div>
+    </div>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <section id="widget" data-next="The widget" data-turn="left">
+    <div class="lead">
+      <h2>Start, gas and End, without touching the phone</h2>
+      <p>The CarPlay widget is only for controls, so its buttons can be big. It works while the phone is locked.</p>
+    </div>
+    <div class="widgets">
+      <figure><div class="widget"><div><svg class="icon"><use href="#play"/></svg>Mulholland Morning</div><div><svg class="icon"><use href="#play"/></svg>Beach Run</div><div><svg class="icon"><use href="#play"/></svg>Garlic Run</div></div><figcaption><b>Before a drive</b>Your first three saved routes.</figcaption></figure>
+      <figure><div class="widget"><div class="gas"><svg class="icon"><use href="#fuel"/></svg>Add gas stop</div><div><svg class="icon"><use href="#close"/></svg>End Garlic Run</div></div><figcaption><b>During a drive</b>Add gas, or end the route.</figcaption></figure>
+      <figure><div class="widget"><div class="gas"><svg class="icon"><use href="#nofuel"/></svg>Remove gas stop</div><div><svg class="icon"><use href="#close"/></svg>End Garlic Run</div></div><figcaption><b>With a gas stop</b>Changed your mind? Take it out.</figcaption></figure>
+      <figure><div class="widget"><div class="none"><svg class="icon"><use href="#line"/></svg>Save a route in My Driving</div></div><figcaption><b>Nothing saved yet</b>Tells you what to do first.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="phone" data-next="Lock Screen" data-turn="right">
+    <div class="split">
+      <div class="lock">
+        <div class="island"><svg class="icon"><use href="#camera"/></svg>900 ft</div>
+        <time>9:41</time>
+        <div class="wide" id="lockturn"></div>
+        <div class="wide" id="lockcamera" style="margin-top:-12px"></div>
+      </div>
+      <div class="lead">
+        <h2>The same card on your phone</h2>
+        <p>Without CarPlay, the live card is on the Lock Screen and in the Dynamic Island. It shows the next turn, or the camera when one is near. Both are pictured here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="settings" data-next="Settings" data-turn="slight">
+    <div class="split">
+      <div class="lead">
+        <h2>Set it up your way</h2>
+        <p>Light, dark, or whatever the iPhone is using. Choose the warning sound, the green sound, how far ahead of a camera they start, and the voice that reads your turns. Turn the voice off and the camera sounds still play.</p>
+      </div>
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/settings1.webp" width="640" height="1391" alt="Settings for appearance, speed cameras, directions and gas stations."></figure>
+        <figure><img class="phone" loading="lazy" src="img/map-light.webp" width="640" height="1391" alt="The map in the light theme."></figure>
+      </div>
+    </div>
+    <ul class="more">
+      <li><h3>Finds a new way by itself</h3><p>Miss a turn and it works out the way back, through the stops you still have ahead.</p></li>
+      <li><h3>Watches for closed roads</h3><p>Closures from Caltrans and LA County are checked during the drive, and announced when one is on your route.</p></li>
+      <li><h3>Free drive</h3><p>No destination needed. It just watches for cameras while you drive around.</p></li>
+      <li><h3>Never shows old numbers as new</h3><p>If updates stop coming, distances and speeds disappear from the card.</p></li>
+      <li><h3>Keeps your routes</h3><p>Saved routes and settings come back even if the app is deleted and installed again.</p></li>
+      <li><h3>Stays on your phone</h3><p>No account, no ads. Your location is used only while you plan or drive.</p></li>
+    </ul>
+  </section>
+
+  <section id="arrive" data-next="Your destination" data-turn="flag" style="margin-bottom:90px">
+    <div class="lead">
+      <h2>You have arrived</h2>
+      <p><a href="#start">Drive it again from the top</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="next" aria-hidden="true"></div>
+
+<footer>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County. Headings in Space Grotesk, under the SIL Open Font License.</p>
+  <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. My Driving isn’t connected to Apple, the cities or the gas brands named here.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
