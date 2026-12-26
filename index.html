@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Driving: good roads, camera warnings and CarPlay</title>
-<meta name="description" content="An iPhone app that finds good driving roads, warns about speed cameras and shows every turn live on CarPlay.">
+<meta name="description" content="An iPhone app that finds good driving roads, checks live traffic, warns about speed cameras and shows every turn live on CarPlay.">
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=a5197806">
+<link rel="stylesheet" href="style.css?v=8b8800c7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,6 +24,7 @@
   <symbol id="line" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.500" fill="currentColor"/><circle cx="19" cy="19" r="2.500" fill="currentColor"/><path d="M5 8c0 7 14 2 14 8"/></symbol>
   <symbol id="winding" viewBox="0 0 24 24"><circle cx="4.500" cy="19" r="2.500" fill="currentColor"/><circle cx="19.500" cy="5" r="2.500" fill="currentColor"/><path d="M4.500 19c7 1 10-1 9-5s-5-4-4-7 5-2 10-2"/></symbol>
   <symbol id="direct" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.500" fill="currentColor"/><circle cx="19" cy="5" r="2.500" fill="currentColor"/><path d="M5 19 19 5"/></symbol>
+  <symbol id="cars" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.500 5h11l2.300 5.600A2.500 2.500 0 0 1 21.500 13v6.500h-3.500V18H6v1.500H2.500V13a2.500 2.500 0 0 1 1.700-2.400zM8 7.200l-1.300 3.300h10.600L16 7.200zM6 12.800a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zm12 0a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800z"/></symbol>
   <symbol id="noentry" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></symbol>
   <symbol id="done" viewBox="0 0 24 24"><path d="M4 13l5.500 5.500L20 6"/></symbol>
@@ -50,7 +51,7 @@
     <div class="lead">
       <div class="brand"><img src="img/icon.png" alt="" width="46" height="46">My Driving</div>
       <h1>Take the better road there</h1>
-      <p>My Driving is an iPhone app for people who like to drive. It works the good roads into your route, warns you about speed cameras, and shows every turn live on CarPlay.</p>
+      <p>My Driving is an iPhone app for people who like to drive. It works the good roads into your route, checks live traffic, warns you about speed cameras, and shows every turn live on CarPlay.</p>
       <p>Scroll to drive the tour. The card in the corner works like the one in the car.</p>
     </div>
     <img class="phone" src="img/dark/drive-red.webp" width="640" height="1391" alt="The app during a drive: a red banner warns of a camera ahead at 46 mph in a 35 zone, with the next turn below it.">
@@ -122,6 +123,22 @@
         <h2>Block a road and never see it again</h2>
         <p>Search for a road by name, or type a highway number like 405, and tap it. Regular and enthusiast routes both go around all of it, and so does every new route during a drive.</p>
         <p>Crossing a blocked road is still fine, and so is the last bit to a stop that is on one. When there is no way around, the app tells you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="traffic" data-next="Live traffic" data-turn="cars">
+    <div class="split">
+      <div class="lead">
+        <h2>Knows the traffic before you leave</h2>
+        <p>Every route is checked against live traffic, on freeways and city streets. A regular route takes the quickest way right now, and tells you how many minutes traffic adds and where most of them are.</p>
+        <p>An enthusiast route keeps its good roads. Traffic only changes how long it says they take.</p>
+        <h3 id="eta">Your arrival time, all the way there</h3>
+        <p>It is at the bottom of the map with the minutes and miles left, and on the live card in CarPlay. Miss a turn, add gas or switch routes, and it is worked out again with the traffic at that moment.</p>
+      </div>
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/dark/traffic.webp" width="640" height="1391" alt="The route planner for a drive to Santa Monica Pier: distance, driving time, and how many minutes traffic adds, with the road where most of them are."><figcaption><b>Before you go</b>What traffic adds, and where.</figcaption></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/arrival.webp" width="640" height="1391" alt="During the drive on I-10 West. The bar at the bottom shows the speed, the arrival time, and the minutes and miles left."><figcaption><b>On the way</b>When you arrive, and what is left.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -286,7 +303,7 @@
       <li><h3 id="closures">Watches for closed roads</h3><p>Closures from Caltrans and LA County are checked during the drive, and announced when one is on your route.</p></li>
       <li><h3 id="free-drive">Free drive</h3><p>No destination needed. It just watches for cameras while you drive around.</p></li>
       <li><h3 id="old-numbers">Never shows old numbers as new</h3><p>If updates stop coming, distances and speeds disappear from the card.</p></li>
-      <li><h3 id="backup">Keeps your routes</h3><p>Saved routes and settings come back even if the app is deleted and installed again.</p></li>
+      <li><h3 id="backup">Keeps what you add</h3><p>Saved routes, blocked roads and settings come back even if the app is deleted and installed again.</p></li>
       <li><h3 id="privacy">Stays on your phone</h3><p>No account, no ads. Your location is used only while you plan or drive.</p></li>
     </ul>
   </section>
@@ -306,6 +323,6 @@
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County. Headings in Space Grotesk, under the SIL Open Font License.</p>
   <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. My Driving isn’t connected to Apple, the cities or the gas brands named here.</p>
 </footer>
-<script src="script.js?v=923dd279"></script>
+<script src="script.js?v=d5c8f7f5"></script>
 </body>
 </html>

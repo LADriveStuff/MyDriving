@@ -31,8 +31,8 @@ const roads = {
   winding: "M80 60V34C80 24 90 24 90 15S76 8 76-6",
 };
 
-/** `turn` is what's next; with `speed` or `limit` it is a camera, and `then` is the line below it. */
-function card({ symbol, distance = "", title, road, limit, speed, pace = "", then, cameraAt }) {
+/** `turn` is what's next; with `speed` or `limit` it is a camera. The line below is `then`, or else the arrival time. */
+function card({ symbol, distance = "", title, road, limit, speed, pace = "", then, eta, cameraAt }) {
   const way = road && !pace ? `
     <svg class="way" viewBox="0 0 100 44.400" preserveAspectRatio="xMaxYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="${roads[road]}" stroke="#fff" stroke-opacity=".16" stroke-width="7.400"/><path d="${roads[road]}" stroke="#B99BFF" stroke-width="3.200"/>
@@ -43,28 +43,28 @@ function card({ symbol, distance = "", title, road, limit, speed, pace = "", the
   return `<span class="live ${pace}">${way}<span class="words ${way ? "beside" : ""}">
     <span class="top">${speed ? "" : icon(symbol)}${distance}${numbers}</span>
     <span class="title ${title.length > 15 ? "long" : ""}">${speed ? icon(symbol) : ""}${title}</span>
-    ${then ? `<span class="second">${icon(then[0])}${then[1]}</span>` : ""}</span></span>`;
+    ${then ? `<span class="second">${icon(then[0])}${then[1]}</span>` : eta ? `<span class="second eta">ETA ${eta}</span>` : ""}</span></span>`;
 }
 
-const ramp = ["slight", "1.1 mi · US-101 South"];
+const eta = "10:24 AM", ramp = ["slight", "1.1 mi · US-101 South"];
 const moments = {
   settingOff: ["Setting off", "Until you are on your route.", { symbol: "line", title: "Head for the purple line", road: "winding" }],
-  turn: ["Next turn", "How far it is, and the road there.", { symbol: "slight", distance: "1.4 mi", title: "US-101 South", road: "straight" }],
-  close: ["Almost there", "The bend comes down to meet you.", { symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp" }],
-  long: ["Long road name", "Two lines, clear of the road.", { symbol: "right", distance: "0.8 mi", title: "Silver Creek Valley Place", road: "right" }],
-  far: ["Further on", "A dot on the road, no warning yet.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14 }],
+  turn: ["Next turn", "How far it is, and when you arrive.", { symbol: "slight", distance: "1.4 mi", title: "US-101 South", road: "straight", eta }],
+  close: ["Almost there", "The bend comes down to meet you.", { symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp", eta }],
+  long: ["Long road name", "Two lines, clear of the road.", { symbol: "right", distance: "0.8 mi", title: "Silver Creek Valley Place", road: "right", eta }],
+  far: ["Further on", "A dot on the road, no warning yet.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14, eta }],
   over: ["Too fast", "Red. The warning sound repeats.", { symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ramp }],
   within: ["At or under the limit", "Green. One soft sound, then quiet.", { symbol: "camera", distance: "600 ft", title: "Blossom Hill Rd", speed: 33, limit: 35, pace: "within", then: ramp }],
-  gas: ["Gas stop", "Your next stop after you tap gas.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left" }],
-  stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight" }],
-  arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend" }],
+  gas: ["Gas stop", "Your next stop after you tap gas.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left", eta }],
+  stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight", eta }],
+  arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend", eta: "9:42 AM" }],
   again: ["Missed a turn", "It looks for a new way by itself.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
   free: ["Free drive", "No route, just camera warnings.", { symbol: "waves", title: "Watching for cameras ahead" }],
   stale: ["No fresh update", "Old numbers disappear.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
   off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → My Driving." }],
 };
 const groups = [
-  ["Turns", "What’s next, how far, and the shape of the road.", ["turn", "close", "long"]],
+  ["Turns", "What’s next, how far, the shape of the road, and your arrival time.", ["turn", "close", "long"]],
   ["Cameras", "Your speed beside the limit, in red or green.", ["far", "over", "within"]],
   ["Stops", "Everywhere you asked to go.", ["gas", "stop", "arriving"]],
   ["Without a next turn", "Before the route, off the route, or with no route.", ["settingOff", "again", "free"]],

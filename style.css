@@ -154,6 +154,8 @@ h3[id] { scroll-margin-top: 90px; }
 .live .beside { padding-right: 27cqw; }
 .live .long { font-size: 7.6cqw; }
 .live .second { font-size: 7.4cqw; font-weight: 500; display: flex; align-items: center; gap: 2.4cqw; white-space: nowrap; }
+.live .eta { opacity: .85; font-variant-numeric: tabular-nums; }
+.live .words:has(.long + .eta) { zoom: .88; }
 .wide .live { aspect-ratio: 3.9; }
 .wide .live .words { zoom: .56; }
 .dash, #moment { margin-inline: auto; }
