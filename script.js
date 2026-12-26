@@ -28,48 +28,71 @@ function card({ symbol, distance = "", title, road, limit, speed, pace = "", the
 }
 
 const ramp = ["slight", "1.1 mi · US-101 South"];
-const events = [
-  ["Next turn", "The turn, how far it is, and the road there.", { symbol: "slight", distance: "1.4 mi", title: "US-101 South", road: "straight" }],
-  ["Setting off", "Shown until you are on your route.", { symbol: "line", title: "Head for the purple line", road: "winding" }],
-  ["Too fast for a camera", "Red, with your speed beside the limit. The warning repeats.", { symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ramp }],
-  ["At or under the limit", "Green. A second sound plays once, then it’s quiet.", { symbol: "camera", distance: "600 ft", title: "Blossom Hill Rd", speed: 33, limit: 35, pace: "within", then: ramp }],
-  ["Coming up to the turn", "The bend moves down the card as you get closer.", { symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp" }],
-  ["A long road name", "Goes over two lines and stays clear of the road.", { symbol: "right", distance: "0.8 mi", title: "Silver Creek Valley Place", road: "right" }],
-  ["Camera further on", "Cameras are on the road before the warning starts.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14 }],
-  ["Gas stop ahead", "After you tap gas, the station is your next stop.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left" }],
-  ["Passing a stop", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight" }],
-  ["Finding a new way", "After a missed turn.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
-  ["No fresh update", "The numbers go away, because old ones would mislead.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
-  ["Free drive", "No route, just a lookout for cameras.", { symbol: "waves", title: "Watching for cameras ahead" }],
-  ["Location is off", "Says how to fix it.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → My Driving." }],
-  ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend" }],
+const moments = {
+  settingOff: ["Setting off", "Until you are on your route.", { symbol: "line", title: "Head for the purple line", road: "winding" }],
+  turn: ["Next turn", "How far it is, and the road there.", { symbol: "slight", distance: "1.4 mi", title: "US-101 South", road: "straight" }],
+  close: ["Almost there", "The bend comes down to meet you.", { symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp" }],
+  long: ["Long road name", "Two lines, clear of the road.", { symbol: "right", distance: "0.8 mi", title: "Silver Creek Valley Place", road: "right" }],
+  far: ["Further on", "A dot on the road, no warning yet.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14 }],
+  over: ["Too fast", "Red. The warning sound repeats.", { symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ramp }],
+  within: ["At or under the limit", "Green. One soft sound, then quiet.", { symbol: "camera", distance: "600 ft", title: "Blossom Hill Rd", speed: 33, limit: 35, pace: "within", then: ramp }],
+  gas: ["Gas stop", "Your next stop after you tap gas.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left" }],
+  stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight" }],
+  arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend" }],
+  again: ["Missed a turn", "It looks for a new way by itself.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
+  free: ["Free drive", "No route, just camera warnings.", { symbol: "waves", title: "Watching for cameras ahead" }],
+  stale: ["No fresh update", "Old numbers disappear.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
+  off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → My Driving." }],
+};
+const groups = [
+  ["Turns", "What’s next, how far, and the shape of the road.", ["turn", "close", "long"]],
+  ["Cameras", "Your speed beside the limit, in red or green.", ["far", "over", "within"]],
+  ["Stops", "Everywhere you asked to go.", ["gas", "stop", "arriving"]],
+  ["Without a next turn", "Before the route, off the route, or with no route.", ["settingOff", "again", "free"]],
+  ["When something is missing", "It says so, and never shows old numbers as new.", ["stale", "off"]],
 ];
 
-$("#events").innerHTML = events.map(([name, note, state], index) =>
-  `<li><button data-event="${index}" aria-pressed="${index === 0}">${card(state)}<span><b>${name}</b><span class="note">${note}</span></span></button></li>`).join("");
-$("#events").addEventListener("click", ({ target }) => {
-  const button = target.closest("button");
-  if (!button) return;
-  for (const other of $("#events").querySelectorAll("button")) other.setAttribute("aria-pressed", other === button);
-  $("#shown").innerHTML = card(events[button.dataset.event][2]);
-});
-$("#shown").innerHTML = card(events[0][2]);
-$("#lockturn").innerHTML = card(events[4][2]);
-$("#lockcamera").innerHTML = card(events[2][2]);
+$("#events").innerHTML = groups.map(([name, note, keys]) => `<div class="group"><div><h3>${name}</h3><p>${note}</p></div><ul>${
+  keys.map((key) => `<li>${card(moments[key][2])}<div><b>${moments[key][0]}</b>${moments[key][1]}</div></li>`).join("")}</ul></div>`).join("");
+$("#lockturn").innerHTML = card(moments.close[2]);
+$("#lockcamera").innerHTML = card(moments.over[2]);
 
 // MARK: Things to try
 
-const trips = {
-  regular: ["52 min", "30 mi", "5", "The quickest way: down to the freeway, then along the coast.", "The regular route from Griffith Observatory to Malibu Pier, straight to the coast."],
-  enthusiast: [$("#time").textContent, $("#miles").textContent, $("#seen").textContent, $("#why").textContent, $("#trip").alt],
-};
+/** Repeats `step` while the element is on screen. Returns a way to stop. Never starts for people who asked for less motion. */
+function repeat(element, milliseconds, step) {
+  let timer;
+  const watcher = new IntersectionObserver(([{ isIntersecting }]) => {
+    clearInterval(timer);
+    if (isIntersecting) timer = setInterval(step, milliseconds);
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) watcher.observe(element);
+  return () => { watcher.disconnect(); clearInterval(timer); };
+}
+
+function show(kind) {
+  for (const element of document.querySelectorAll("#roads [data-kind]")) {
+    const isShown = element.dataset.kind === kind;
+    if (element.matches("button")) element.setAttribute("aria-pressed", isShown); else element.classList.toggle("on", isShown);
+  }
+}
+const stopFlipping = repeat($("#roads"), 2000, () => show($("#roads .on").dataset.kind === "regular" ? "enthusiast" : "regular"));
 $("#kind").addEventListener("click", ({ target }) => {
-  const kind = target.dataset.trip;
-  if (!kind) return;
-  for (const button of $("#kind").children) button.setAttribute("aria-pressed", button === target);
-  $("#trip").src = `img/${kind}.webp`;
-  [$("#time").textContent, $("#miles").textContent, $("#seen").textContent, $("#why").textContent, $("#trip").alt] = trips[kind];
+  if (!target.dataset.kind) return;
+  stopFlipping(); // Whoever picks one wants to read it.
+  show(target.dataset.kind);
 });
+
+// A drive on the CarPlay screen, one moment after another.
+const drive = ["settingOff", "turn", "over", "within", "close", "gas", "again", "arriving"];
+let moment = 0;
+function play() {
+  const [name, , state] = moments[drive[moment++ % drive.length]];
+  $("#shown").innerHTML = card(state);
+  $("#moment").textContent = name;
+}
+play();
+repeat($("#shown"), 2500, play);
 
 $("#speed").addEventListener("input", ({ target }) => {
   const isOver = target.value > 35;

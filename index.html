@@ -59,19 +59,26 @@
 
   <section id="roads" data-next="Good roads" data-turn="slight">
     <div class="split">
-      <figure><img class="phone" id="trip" loading="lazy" src="img/enthusiast.webp" width="640" height="1391" alt="The enthusiast route from Griffith Observatory to Malibu Pier, winding through the canyons."></figure>
+      <figure><div class="flip">
+        <img class="phone on" data-kind="regular" src="img/regular.webp" width="640" height="1391" alt="The regular route from Griffith Observatory to Malibu Pier: down to the freeway, then along the coast.">
+        <img class="phone" data-kind="enthusiast" src="img/enthusiast.webp" width="640" height="1391" alt="The enthusiast route between the same places, winding through the canyons.">
+      </div></figure>
       <div class="lead">
         <h2>Same two places, better way between them</h2>
         <p>A regular route is the quickest. An enthusiast route looks for good driving roads along the way, adds the ones worth the detour, and tells you what they cost in minutes.</p>
         <div class="segments" id="kind" role="group" aria-label="Kind of route">
-          <button aria-pressed="false" data-trip="regular">Regular</button><button aria-pressed="true" data-trip="enthusiast">Enthusiast</button>
+          <button aria-pressed="true" data-kind="regular">Regular</button><button aria-pressed="false" data-kind="enthusiast">Enthusiast</button>
         </div>
-        <div class="numbers" aria-live="polite">
-          <div><b id="time">1 hr, 24 min</b><span>driving time</span></div>
-          <div><b id="miles">46 mi</b><span>distance</span></div>
-          <div><b id="seen">4</b><span>cameras</span></div>
+        <div class="flip">
+          <div class="on" data-kind="regular">
+            <div class="numbers"><div><b>52 min</b><span>driving time</span></div><div><b>30 mi</b><span>distance</span></div><div><b>5</b><span>cameras</span></div></div>
+            <p>The quickest way: down to the freeway, then along the coast.</p>
+          </div>
+          <div data-kind="enthusiast">
+            <div class="numbers"><div><b>1 hr, 24 min</b><span>driving time</span></div><div><b>46 mi</b><span>distance</span></div><div><b>4</b><span>cameras</span></div></div>
+            <p>31 more minutes for Western Canyon Road, Mulholland Highway, Stunt Road, Saddle Peak Road, Tuna Canyon Road and Pacific Coast Highway.</p>
+          </div>
         </div>
-        <p id="why">31 more minutes for Western Canyon Road, Mulholland Highway, Stunt Road, Saddle Peak Road, Tuna Canyon Road and Pacific Coast Highway.</p>
         <p>It knows 495 roads from Orange County to the Bay Area, among them Ortega Highway, Decker Road, Angeles Crest, Skyline Boulevard and Mount Umunhum. Roads that are closed right now are left out.</p>
       </div>
     </div>
@@ -146,7 +153,7 @@
   <section id="carplay" data-next="CarPlay" data-turn="slight">
     <div class="lead">
       <h2>Live on the CarPlay Dashboard</h2>
-      <p>The live card updates every second, even with the phone locked. It sits beside your map and music, and shows the next turn with the road ahead of you. Pick any moment below to see it on the screen.</p>
+      <p>The live card sits beside your map and music, and updates every second, even with the phone locked.</p>
     </div>
     <div class="screen dash">
       <div class="rail" aria-hidden="true">9:41<i></i><i></i><i></i></div>
@@ -156,10 +163,11 @@
       <div class="tiles">
         <div class="tile" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg><svg class="icon"><use href="#line"/></svg></div>
         <div class="tile" aria-hidden="true"><svg class="icon"><use href="#play"/></svg><svg class="icon"><use href="#skip"/></svg></div>
-        <div id="shown" aria-live="polite"></div>
+        <div id="shown"></div>
       </div>
     </div>
-    <ul class="events" id="events"></ul>
+    <p id="moment"></p>
+    <div id="events"></div>
   </section>
 
   <section id="widget" data-next="The widget" data-turn="left">
