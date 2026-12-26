@@ -61,6 +61,23 @@ figcaption b { display: block; color: var(--ink); }
 #start .lead { margin: 0; gap: 24px; }
 #start .phone { justify-self: start; max-width: min(330px, 40svh); }
 
+/* A link to each heading */
+.copy { display: inline-grid; place-items: center; vertical-align: middle; position: relative; width: 34px; height: 34px; margin-left: 10px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 600 .84rem/1 system-ui; letter-spacing: 0; text-decoration: none; white-space: nowrap; }
+.copy::before { content: ""; position: absolute; inset: -5px; } /* Easier to hit. */
+.copy:hover, .copy.copied { color: var(--accent); border-color: currentColor; }
+.copy .icon { font-size: 1.05rem; stroke-width: 2.2; }
+.copy.copied::after { content: attr(data-note); position: absolute; right: -4px; bottom: calc(100% + 7px); padding: 6px 11px; border-radius: 99px; background: var(--ink); color: var(--page); }
+h3 .copy { width: 28px; height: 28px; margin-left: 8px; }
+h3 .copy .icon { font-size: .9rem; }
+.last { white-space: nowrap; } /* The button never stands on a line of its own. */
+section { scroll-margin-top: 48px; }
+h3[id] { scroll-margin-top: 90px; }
+
+.ways { display: flex; flex-wrap: wrap; gap: 14px 34px; list-style: none; padding: 0; }
+.ways li { display: flex; align-items: center; gap: 12px; }
+.ways i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); box-shadow: 0 3px 12px rgb(0 0 0 / .2); font-size: 1.45rem; }
+.ways .icon { stroke-width: 2.2; }
+
 .segments { display: inline-flex; background: var(--track); border-radius: 99px; padding: 3px; justify-self: start; }
 .segments button { padding: 9px 26px; border-radius: 99px; font-size: .98rem; }
 .segments [aria-pressed=true] { background: var(--thumb); box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
@@ -106,7 +123,7 @@ figcaption b { display: block; color: var(--ink); }
 .steps p { font-size: 1rem; margin-top: 8px; }
 .steps + .split { margin-top: 100px; }
 .tap { position: relative; }
-.tap::after { content: ""; position: absolute; left: 89.2%; top: 77%; width: 16%; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--accent); translate: -50% -50%; animation: tap 1.8s ease-out infinite; }
+.tap::after { content: ""; position: absolute; left: 89.2%; top: var(--y, 77%); width: 16%; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--accent); translate: -50% -50%; animation: tap 1.8s ease-out infinite; }
 @keyframes tap { 70%, 100% { scale: 1.55; opacity: 0; } }
 
 /* CarPlay */
@@ -163,6 +180,8 @@ figcaption b { display: block; color: var(--ink); }
 .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px 44px; padding: 0; list-style: none; margin-top: 54px; }
 .more li { border-top: 1px solid var(--line); padding-top: 16px; }
 .more p { font-size: 1rem; margin-top: 6px; }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 footer { padding: 0 var(--gutter); max-width: 1360px; margin: 0 auto; font-size: .92rem; }
 footer p { max-width: 80ch; margin-top: 10px; }

@@ -71,10 +71,52 @@ const groups = [
   ["When something is missing", "It says so, and never shows old numbers as new.", ["stale", "off"]],
 ];
 
-$("#events").innerHTML = groups.map(([name, note, keys]) => `<div class="group"><div><h3>${name}</h3><p>${note}</p></div><ul>${
+$("#events").innerHTML = groups.map(([name, note, keys]) => `<div class="group"><div><h3 id="card-${name.split(" ").pop().toLowerCase()}">${name}</h3><p>${note}</p></div><ul>${
   keys.map((key) => `<li>${card(moments[key][2])}<div><b>${moments[key][0]}</b>${moments[key][1]}</div></li>`).join("")}</ul></div>`).join("");
 $("#lockturn").innerHTML = card(moments.close[2]);
 $("#lockcamera").innerHTML = card(moments.over[2]);
+
+// MARK: A link to each heading
+
+const base = location.href.split(/[?#]/)[0];
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  // The older way, for browsers that refuse.
+  const field = Object.assign(document.createElement("textarea"), { value: text, className: "unseen", readOnly: true });
+  document.body.append(field);
+  field.select();
+  const isCopied = document.execCommand("copy");
+  field.remove();
+  return isCopied;
+}
+
+for (const heading of document.querySelectorAll("h1, h2, h3")) {
+  const id = heading.id || heading.closest("section").id, words = heading.textContent.split(" "), last = words.pop();
+  const link = Object.assign(document.createElement("a"), { className: "copy", href: `#${id}`, title: "Copy link", innerHTML: icon("link") });
+  link.setAttribute("aria-label", `Copy link to “${heading.textContent}”`);
+  const end = Object.assign(document.createElement("span"), { className: "last", textContent: last });
+  end.append(link);
+  heading.replaceChildren(`${words.join(" ")} `, end);
+  let timer;
+  link.addEventListener("click", async (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return; // Opening it in a new tab still works.
+    event.preventDefault();
+    history.replaceState(null, "", link.hash);
+    const isCopied = await copy(base + link.hash);
+    link.dataset.note = $("#copied").textContent = isCopied ? "Link copied" : "Copy it from the address bar";
+    link.classList.add("copied");
+    link.querySelector("use").setAttribute("href", isCopied ? "#done" : "#link");
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      link.classList.remove("copied");
+      link.querySelector("use").setAttribute("href", "#link");
+      $("#copied").textContent = "";
+    }, 1800);
+  });
+}
+// The browser looks for the one in the address too early: some headings are made here, and the font moves things.
+if (location.hash) addEventListener("load", () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }));
 
 // MARK: Things to try
 
@@ -163,6 +205,7 @@ function along(height) {
 }
 
 function move() {
+  if (!length) return; // Opened partway down, before there is a road.
   const reach = document.documentElement.scrollHeight - innerHeight;
   const height = Math.min(scrollY + innerHeight * (0.3 + 0.35 * (scrollY / Math.max(reach, 1))), main.offsetHeight - 24);
   const at = along(height), here = way.getPointAtLength(at), ahead = way.getPointAtLength(Math.min(at + 6, length));

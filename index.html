@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=54cef8d1">
+<link rel="stylesheet" href="style.css?v=a5197806">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -22,6 +22,11 @@
   <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="7" r="5" fill="currentColor"/><path d="M12 12v10"/></symbol>
   <symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14.500-3.500L21 10M21 4v6h-6M20 13a8 8 0 0 1-14.500 3.500L3 14M3 20v-6h6"/></symbol>
   <symbol id="line" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.500" fill="currentColor"/><circle cx="19" cy="19" r="2.500" fill="currentColor"/><path d="M5 8c0 7 14 2 14 8"/></symbol>
+  <symbol id="winding" viewBox="0 0 24 24"><circle cx="4.500" cy="19" r="2.500" fill="currentColor"/><circle cx="19.500" cy="5" r="2.500" fill="currentColor"/><path d="M4.500 19c7 1 10-1 9-5s-5-4-4-7 5-2 10-2"/></symbol>
+  <symbol id="direct" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.500" fill="currentColor"/><circle cx="19" cy="5" r="2.500" fill="currentColor"/><path d="M5 19 19 5"/></symbol>
+  <symbol id="noentry" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><path d="M4 13l5.500 5.500L20 6"/></symbol>
   <symbol id="waves" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a5.600 5.600 0 0 0 0 8M16 8a5.600 5.600 0 0 1 0 8M4.500 4.500a10.600 10.600 0 0 0 0 15M19.500 4.500a10.600 10.600 0 0 1 0 15"/></symbol>
   <symbol id="nowhere" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4 4 11l7 2 2 7z"/><path d="M3 3l18 18"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
@@ -87,6 +92,7 @@
             <p>31 more minutes for Western Canyon Road, Mulholland Highway, Stunt Road, Saddle Peak Road, Tuna Canyon Road and Pacific Coast Highway.</p>
           </div>
         </div>
+        <p>It keeps your stops, too, and looks for good roads between each one and the next.</p>
         <p>It knows 495 roads from Orange County to the Bay Area, among them Ortega Highway, Decker Road, Angeles Crest, Skyline Boulevard and Mount Umunhum. Roads that are closed right now are left out.</p>
       </div>
     </div>
@@ -101,7 +107,21 @@
       </div>
       <div class="phones">
         <figure><img class="phone" loading="lazy" src="img/dark/routes.webp" width="640" height="1391" alt="Three saved routes, each with a Go button."></figure>
-        <figure><img class="phone" loading="lazy" src="img/dark/planner.webp" width="640" height="1391" alt="The route planner with two stops and an enthusiast route of 46 miles."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/planner.webp" width="640" height="1391" alt="The route planner with an enthusiast route of 40 miles from Griffith Observatory to Malibu Pier, with The Getty as a stop."></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="blocked" data-next="Blocked roads" data-turn="noentry">
+    <div class="split">
+      <div class="phones">
+        <figure><img class="phone" loading="lazy" src="img/dark/blocked-search.webp" width="640" height="1391" alt="Searching for Sepulveda in the blocked roads settings. Each road found has a plus button."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/blocked.webp" width="640" height="1391" alt="The list of blocked roads: Highway 405, all of it in California, and Sepulveda Boulevard in Los Angeles."></figure>
+      </div>
+      <div class="lead">
+        <h2>Block a road and never see it again</h2>
+        <p>Search for a road by name, or type a highway number like 405, and tap it. Regular and enthusiast routes both go around all of it, and so does every new route during a drive.</p>
+        <p>Crossing a blocked road is still fine, and so is the last bit to a stop that is on one. When there is no way around, the app tells you.</p>
       </div>
     </div>
   </section>
@@ -148,6 +168,31 @@
     </div>
   </section>
 
+  <section id="switch" data-next="Change your mind" data-turn="winding">
+    <div class="lead">
+      <h2>Go for the good roads halfway there</h2>
+      <p>One button on the map swaps the rest of your drive between regular and enthusiast, from wherever you are. Your stops stay the same.</p>
+      <ul class="ways">
+        <li><i><svg class="icon"><use href="#winding"/></svg></i>To the enthusiast route</li>
+        <li><i><svg class="icon"><use href="#direct"/></svg></i>Back to the regular route</li>
+      </ul>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="tap" style="--y:70.6%"><img class="phone" loading="lazy" src="img/dark/way-before.webp" width="640" height="1391" alt="During a drive on the regular route: the purple line stays on the coast, and the button with a winding line is above the gas button."></div>
+        <div><h3 id="switch-to-enthusiast">Tap the winding line</h3><p>You are on the regular route, 4.6 miles along the coast before the next turn.</p></div>
+      </li>
+      <li>
+        <div class="tap" style="--y:70.6%"><img class="phone" loading="lazy" src="img/dark/way-enthusiast.webp" width="640" height="1391" alt="The purple line now turns off the coast into the canyon. A card says enthusiast route, 10 more minutes for Rambla Pacifico, Piuma Road and Mulholland Highway."></div>
+        <div><h3 id="switch-reroute">It takes you up the canyon</h3><p>The next turn is now Las Flores Canyon Road, 0.6 miles ahead. The card names the roads you get and what they cost: 10 minutes. The button now shows a straight line.</p></div>
+      </li>
+      <li>
+        <div><img class="phone" loading="lazy" src="img/dark/way-back.webp" width="640" height="1391" alt="The purple line is back on the coast. A card says regular route, saves 10 minutes."></div>
+        <div><h3 id="switch-back">Tap again to go back</h3><p>You are on the regular route again, and there 10 minutes sooner.</p></div>
+      </li>
+    </ol>
+  </section>
+
   <section id="gas" data-next="Gas stop" data-turn="fuel">
     <div class="lead">
       <h2>A gas button that knows your brands</h2>
@@ -156,21 +201,21 @@
     <ol class="steps">
       <li>
         <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-before.webp" width="640" height="1391" alt="During a drive: the ramp onto US-101 South is 0.9 miles ahead, and the gas button is at the lower right."></div>
-        <div><h3>Tap the gas button</h3><p>You are on your way to US-101 South and need gas.</p></div>
+        <div><h3 id="gas-add">Tap the gas button</h3><p>You are on your way to US-101 South and need gas.</p></div>
       </li>
       <li>
         <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-added.webp" width="640" height="1391" alt="The purple line now loops past a pin. The next turn is CA-82 North, and a card says ARCO on Calle Alondra was added as the next stop, 2 minutes extra."></div>
-        <div><h3>It reroutes you there</h3><p>The purple line now goes by the ARCO, and the next turn changes with it. The card says what it costs: 2 minutes. The button now shows a crossed-out pump.</p></div>
+        <div><h3 id="gas-reroute">It reroutes you there</h3><p>The purple line now goes by the ARCO, and the next turn changes with it. The card says what it costs: 2 minutes. The button now shows a crossed-out pump.</p></div>
       </li>
       <li>
         <div><img class="phone" loading="lazy" src="img/dark/gas-removed.webp" width="640" height="1391" alt="A card says the gas stop was removed. The next turn is the ramp onto US-101 South again."></div>
-        <div><h3>Tap again to cancel</h3><p>The gas stop is gone, and you are back on the way to US-101 South. Your other stops stay as they were.</p></div>
+        <div><h3 id="gas-cancel">Tap again to cancel</h3><p>The gas stop is gone, and you are back on the way to US-101 South. Your other stops stay as they were.</p></div>
       </li>
     </ol>
     <div class="split">
       <figure><img class="phone" loading="lazy" src="img/dark/settings2.webp" width="640" height="1391" alt="Settings with a switch for each gas brand, CarPlay, and the fines for speeding."></figure>
       <div class="lead">
-        <h3>Only the brands you like</h3>
+        <h3 id="gas-brands">Only the brands you like</h3>
         <p>Pick them in Settings. The button skips the rest.</p>
         <ul class="brands"><li>76</li><li>ARCO</li><li>Chevron</li><li>Costco Gas</li><li>Mobil</li><li>Shell</li><li>SK</li><li>Valero</li></ul>
       </div>
@@ -232,17 +277,17 @@
         <p>Light, dark, or whatever the iPhone is using. Choose the warning sound, the green sound, how far ahead of a camera they start, and the voice that reads your turns. Turn the voice off and the camera sounds still play.</p>
       </div>
       <div class="phones">
-        <figure><img class="phone" loading="lazy" src="img/dark/settings1.webp" width="640" height="1391" alt="Settings for appearance, speed cameras, directions and gas stations."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/settings1.webp" width="640" height="1391" alt="Settings for appearance, speed cameras, blocked roads and directions."></figure>
         <figure><img class="phone" data-opposite loading="lazy" src="img/light/map.webp" width="640" height="1391" alt="The same map in the app’s other theme."></figure>
       </div>
     </div>
     <ul class="more">
-      <li><h3>Finds a new way by itself</h3><p>Miss a turn and it works out the way back, through the stops you still have ahead.</p></li>
-      <li><h3>Watches for closed roads</h3><p>Closures from Caltrans and LA County are checked during the drive, and announced when one is on your route.</p></li>
-      <li><h3>Free drive</h3><p>No destination needed. It just watches for cameras while you drive around.</p></li>
-      <li><h3>Never shows old numbers as new</h3><p>If updates stop coming, distances and speeds disappear from the card.</p></li>
-      <li><h3>Keeps your routes</h3><p>Saved routes and settings come back even if the app is deleted and installed again.</p></li>
-      <li><h3>Stays on your phone</h3><p>No account, no ads. Your location is used only while you plan or drive.</p></li>
+      <li><h3 id="rerouting">Finds a new way by itself</h3><p>Miss a turn and it works out the way back, through the stops you still have ahead.</p></li>
+      <li><h3 id="closures">Watches for closed roads</h3><p>Closures from Caltrans and LA County are checked during the drive, and announced when one is on your route.</p></li>
+      <li><h3 id="free-drive">Free drive</h3><p>No destination needed. It just watches for cameras while you drive around.</p></li>
+      <li><h3 id="old-numbers">Never shows old numbers as new</h3><p>If updates stop coming, distances and speeds disappear from the card.</p></li>
+      <li><h3 id="backup">Keeps your routes</h3><p>Saved routes and settings come back even if the app is deleted and installed again.</p></li>
+      <li><h3 id="privacy">Stays on your phone</h3><p>No account, no ads. Your location is used only while you plan or drive.</p></li>
     </ul>
   </section>
 
@@ -255,11 +300,12 @@
 </main>
 
 <div id="next" aria-hidden="true"></div>
+<div id="copied" class="unseen" role="status"></div>
 
 <footer>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County. Headings in Space Grotesk, under the SIL Open Font License.</p>
   <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. My Driving isn’t connected to Apple, the cities or the gas brands named here.</p>
 </footer>
-<script src="script.js?v=54cef8d1"></script>
+<script src="script.js?v=923dd279"></script>
 </body>
 </html>
