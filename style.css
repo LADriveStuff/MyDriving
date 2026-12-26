@@ -168,7 +168,7 @@ h3[id] { scroll-margin-top: 90px; }
 .widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 26px; margin-top: 40px; }
 .widget { aspect-ratio: 1; width: 100%; max-width: 250px; border-radius: 30px; background: var(--page); border: 1px solid var(--line); box-shadow: 0 14px 36px rgb(0 0 0 / .35); padding: 12px; display: grid; gap: 8px; }
 .widget div { background: var(--red); border-radius: 17px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 600; line-height: 1.2; color: #fff; }
-.widget div.gas { background: var(--night); }
+.widget div.night { background: var(--night); }
 .widget div.none { background: none; color: var(--red-text); }
 .widget .icon { font-size: 1.3rem; }
 

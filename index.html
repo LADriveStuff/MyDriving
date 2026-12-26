@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=f6a712fb">
+<link rel="stylesheet" href="style.css?v=43cd388b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -181,14 +181,14 @@
     <div class="phones">
       <figure><img class="phone" loading="lazy" src="img/dark/drive-red.webp" width="640" height="1391" alt="Red camera banner at 46 mph."><figcaption><b>Too fast</b>Red, and the sound keeps going.</figcaption></figure>
       <figure><img class="phone" loading="lazy" src="img/dark/drive-green.webp" width="640" height="1391" alt="Green camera banner at 32 mph."><figcaption><b>Slowed down</b>Green, one short sound, then quiet.</figcaption></figure>
-      <figure><img class="phone" loading="lazy" src="img/dark/gas.webp" width="640" height="1391" alt="An ARCO station added as the next stop, 2 minutes extra."><figcaption><b>Gas on the way</b>One tap adds a station.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/gas.webp" width="640" height="1391" alt="An ARCO station added as the next stop, 4 minutes extra."><figcaption><b>Gas on the way</b>One tap adds a station.</figcaption></figure>
     </div>
   </section>
 
   <section id="switch" data-next="Change your mind" data-turn="winding">
     <div class="lead">
       <h2>Go for the good roads halfway there</h2>
-      <p>One button on the map swaps the rest of your drive between regular and enthusiast, from wherever you are. Your stops stay the same.</p>
+      <p>One button on the map, or on the <a href="#widget">CarPlay widget</a>, swaps the rest of your drive between regular and enthusiast, from wherever you are. Your stops stay the same.</p>
       <ul class="ways">
         <li><i><svg class="icon"><use href="#winding"/></svg></i>To the enthusiast route</li>
         <li><i><svg class="icon"><use href="#direct"/></svg></i>Back to the regular route</li>
@@ -217,16 +217,16 @@
     </div>
     <ol class="steps">
       <li>
-        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-before.webp" width="640" height="1391" alt="During a drive: the ramp onto US-101 South is 0.9 miles ahead, and the gas button is at the lower right."></div>
-        <div><h3 id="gas-add">Tap the gas button</h3><p>You are on your way to US-101 South and need gas.</p></div>
+        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-before.webp" width="640" height="1391" alt="During a drive on Blossom Hill Road, 36 minutes from the destination. The gas button is at the lower right."></div>
+        <div><h3 id="gas-add">Tap the gas button</h3><p>You are 36 minutes from your destination and need gas.</p></div>
       </li>
       <li>
-        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-added.webp" width="640" height="1391" alt="The purple line now loops past a pin. The next turn is CA-82 North, and a card says ARCO on Calle Alondra was added as the next stop, 2 minutes extra."></div>
-        <div><h3 id="gas-reroute">It reroutes you there</h3><p>The purple line now goes by the ARCO, and the next turn changes with it. The card says what it costs: 2 minutes. The button now shows a crossed-out pump.</p></div>
+        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-added.webp" width="640" height="1391" alt="The purple line now goes by a pin. The next turn is Monterey Road, and a card says ARCO on Calle Alondra was added as the next stop, 4 minutes extra."></div>
+        <div><h3 id="gas-reroute">It reroutes you there</h3><p>The purple line now goes by the ARCO, and the next turn changes with it. The card says what it costs in live traffic, here 4 minutes, and your arrival time moves with it. The button now shows a crossed-out pump.</p></div>
       </li>
       <li>
-        <div><img class="phone" loading="lazy" src="img/dark/gas-removed.webp" width="640" height="1391" alt="A card says the gas stop was removed. The next turn is the ramp onto US-101 South again."></div>
-        <div><h3 id="gas-cancel">Tap again to cancel</h3><p>The gas stop is gone, and you are back on the way to US-101 South. Your other stops stay as they were.</p></div>
+        <div><img class="phone" loading="lazy" src="img/dark/gas-removed.webp" width="640" height="1391" alt="A card says the gas stop was removed. The next turn and the arrival time are back to what they were."></div>
+        <div><h3 id="gas-cancel">Tap again to cancel</h3><p>The gas stop is gone, and you are back on the way you were going. Your other stops stay as they were.</p></div>
       </li>
     </ol>
     <div class="split">
@@ -259,15 +259,15 @@
     <div id="events"></div>
   </section>
 
-  <section id="widget" data-next="The widget" data-turn="left">
+  <section id="widget" data-next="CarPlay shortcuts" data-turn="left">
     <div class="lead">
-      <h2>Start, gas and End, without touching the phone</h2>
-      <p>The CarPlay widget is only for controls, so its buttons can be big. It works while the phone is locked.</p>
+      <h2>CarPlay shortcuts widget: start, switch, gas and end</h2>
+      <p>Big buttons on the CarPlay screen for what you need on the way. Start a saved route, switch between regular and enthusiast, add gas, or end the drive. It works while the phone is locked.</p>
     </div>
     <div class="widgets">
       <figure><div class="widget"><div><svg class="icon"><use href="#play"/></svg>Mulholland Morning</div><div><svg class="icon"><use href="#play"/></svg>Beach Run</div><div><svg class="icon"><use href="#play"/></svg>Garlic Run</div></div><figcaption><b>Before a drive</b>Your first three saved routes.</figcaption></figure>
-      <figure><div class="widget"><div class="gas"><svg class="icon"><use href="#fuel"/></svg>Add gas stop</div><div><svg class="icon"><use href="#close"/></svg>End Garlic Run</div></div><figcaption><b>During a drive</b>Add gas, or end the route.</figcaption></figure>
-      <figure><div class="widget"><div class="gas"><svg class="icon"><use href="#nofuel"/></svg>Remove gas stop</div><div><svg class="icon"><use href="#close"/></svg>End Garlic Run</div></div><figcaption><b>With a gas stop</b>Changed your mind? Take it out.</figcaption></figure>
+      <figure><div class="widget"><div class="night"><svg class="icon"><use href="#winding"/></svg>Enthusiast</div><div class="night"><svg class="icon"><use href="#fuel"/></svg>Add gas</div><div><svg class="icon"><use href="#close"/></svg>End route</div></div><figcaption><b>During a drive</b>Go for the good roads, add gas, or end the route.</figcaption></figure>
+      <figure><div class="widget"><div class="night"><svg class="icon"><use href="#direct"/></svg>Regular</div><div class="night"><svg class="icon"><use href="#nofuel"/></svg>Remove gas</div><div><svg class="icon"><use href="#close"/></svg>End route</div></div><figcaption><b>Changed your mind?</b>Back to the regular route, or take the gas stop out.</figcaption></figure>
       <figure><div class="widget"><div class="none"><svg class="icon"><use href="#line"/></svg>Save a route in My Driving</div></div><figcaption><b>Nothing saved yet</b>Tells you what to do first.</figcaption></figure>
     </div>
   </section>
