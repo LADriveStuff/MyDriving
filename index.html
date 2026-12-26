@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,8 @@
 <meta name="description" content="An iPhone app that finds good driving roads, warns about speed cameras and shows every turn live on CarPlay.">
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=2c1235ca">
+<script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
+<link rel="stylesheet" href="style.css?v=54cef8d1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,8 +27,15 @@
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
   <symbol id="skip" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.800 1.800M17.600 17.600l1.800 1.800M19.400 4.600l-1.800 1.800M6.400 17.600l-1.800 1.800"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l7.500 19L12 16.500 4.500 21z"/></symbol>
 </svg>
+
+<div id="theme" role="group" aria-label="Theme">
+  <button data-theme="light" aria-label="Light theme" title="Light theme"><svg class="icon"><use href="#sun"/></svg><span>Light</span></button>
+  <button data-theme="dark" aria-label="Dark theme" title="Dark theme"><svg class="icon"><use href="#moon"/></svg><span>Dark</span></button>
+</div>
 
 <main>
   <svg id="road" aria-hidden="true"><path class="casing"/><path class="way"/><path class="driven"/></svg>
@@ -40,7 +48,7 @@
       <p>My Driving is an iPhone app for people who like to drive. It works the good roads into your route, warns you about speed cameras, and shows every turn live on CarPlay.</p>
       <p>Scroll to drive the tour. The card in the corner works like the one in the car.</p>
     </div>
-    <img class="phone" src="img/drive-red.webp" width="640" height="1391" alt="The app during a drive: a red banner warns of a camera ahead at 46 mph in a 35 zone, with the next turn below it.">
+    <img class="phone" src="img/dark/drive-red.webp" width="640" height="1391" alt="The app during a drive: a red banner warns of a camera ahead at 46 mph in a 35 zone, with the next turn below it.">
   </section>
 
   <section id="find" data-next="Find a place" data-turn="right">
@@ -51,8 +59,8 @@
         <p>Every result has its own Go button, so directions start with one tap.</p>
       </div>
       <div class="phones">
-        <figure><img class="phone" loading="lazy" src="img/search.webp" width="640" height="1391" alt="Search results for coffee, each with a distance and a Go button."></figure>
-        <figure><img class="phone" loading="lazy" src="img/map-dark.webp" width="640" height="1391" alt="The map of Los Angeles with speed cameras as colored dots."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/search.webp" width="640" height="1391" alt="Search results for coffee, each with a distance and a Go button."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/map.webp" width="640" height="1391" alt="The map of Los Angeles with speed cameras as colored dots."></figure>
       </div>
     </div>
   </section>
@@ -60,8 +68,8 @@
   <section id="roads" data-next="Good roads" data-turn="slight">
     <div class="split">
       <figure><div class="flip">
-        <img class="phone on" data-kind="regular" src="img/regular.webp" width="640" height="1391" alt="The regular route from Griffith Observatory to Malibu Pier: down to the freeway, then along the coast.">
-        <img class="phone" data-kind="enthusiast" src="img/enthusiast.webp" width="640" height="1391" alt="The enthusiast route between the same places, winding through the canyons.">
+        <img class="phone on" data-kind="regular" src="img/dark/regular.webp" width="640" height="1391" alt="The regular route from Griffith Observatory to Malibu Pier: down to the freeway, then along the coast.">
+        <img class="phone" data-kind="enthusiast" src="img/dark/enthusiast.webp" width="640" height="1391" alt="The enthusiast route between the same places, winding through the canyons.">
       </div></figure>
       <div class="lead">
         <h2>Same two places, better way between them</h2>
@@ -92,8 +100,8 @@
         <p>The roads between your stops are worked out fresh each time, so a saved route never goes out of date.</p>
       </div>
       <div class="phones">
-        <figure><img class="phone" loading="lazy" src="img/routes.webp" width="640" height="1391" alt="Three saved routes, each with a Go button."></figure>
-        <figure><img class="phone" loading="lazy" src="img/planner.webp" width="640" height="1391" alt="The route planner with two stops and an enthusiast route of 46 miles."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/routes.webp" width="640" height="1391" alt="Three saved routes, each with a Go button."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/planner.webp" width="640" height="1391" alt="The route planner with two stops and an enthusiast route of 46 miles."></figure>
       </div>
     </div>
   </section>
@@ -121,8 +129,8 @@
         </ul>
       </div>
       <div class="phones">
-        <figure><img class="phone" loading="lazy" src="img/cameras.webp" width="640" height="1391" alt="The list of all 241 speed cameras in California, nearest first."></figure>
-        <figure><img class="phone" loading="lazy" src="img/detail.webp" width="640" height="1391" alt="Details of the Franklin Ave camera: limit 35, cites at 46 mph and up."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/cameras.webp" width="640" height="1391" alt="The list of all 241 speed cameras in California, nearest first."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/detail.webp" width="640" height="1391" alt="Details of the Franklin Ave camera: limit 35, cites at 46 mph and up."></figure>
       </div>
     </div>
     <p style="margin-top:44px">241 cameras in Los Angeles, Long Beach, Glendale, Malibu, San José, San Francisco and Oakland, as of December 2026. Pull down on the list to get the latest from the Los Angeles Department of Transportation.</p>
@@ -134,19 +142,36 @@
       <p>Directions are spoken as a navigation prompt over your music, at the same distance whatever your speed. Freeways come with their direction, so you hear “CA-85 North” and not just “CA-85”.</p>
     </div>
     <div class="phones">
-      <figure><img class="phone" loading="lazy" src="img/drive-red.webp" width="640" height="1391" alt="Red camera banner at 46 mph."><figcaption><b>Too fast</b>Red, and the sound keeps going.</figcaption></figure>
-      <figure><img class="phone" loading="lazy" src="img/drive-green.webp" width="640" height="1391" alt="Green camera banner at 32 mph."><figcaption><b>Slowed down</b>Green, one short sound, then quiet.</figcaption></figure>
-      <figure><img class="phone" loading="lazy" src="img/gas.webp" width="640" height="1391" alt="An ARCO station added as the next stop, 2 minutes extra."><figcaption><b>Gas on the way</b>One tap adds a station.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/drive-red.webp" width="640" height="1391" alt="Red camera banner at 46 mph."><figcaption><b>Too fast</b>Red, and the sound keeps going.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/drive-green.webp" width="640" height="1391" alt="Green camera banner at 32 mph."><figcaption><b>Slowed down</b>Green, one short sound, then quiet.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/gas.webp" width="640" height="1391" alt="An ARCO station added as the next stop, 2 minutes extra."><figcaption><b>Gas on the way</b>One tap adds a station.</figcaption></figure>
     </div>
   </section>
 
   <section id="gas" data-next="Gas stop" data-turn="fuel">
+    <div class="lead">
+      <h2>A gas button that knows your brands</h2>
+      <p>It is on the map whenever you drive a route. One tap adds the best station ahead, chosen for the least extra time. Another tap takes it out.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-before.webp" width="640" height="1391" alt="During a drive: the ramp onto US-101 South is 0.9 miles ahead, and the gas button is at the lower right."></div>
+        <div><h3>Tap the gas button</h3><p>You are on your way to US-101 South and need gas.</p></div>
+      </li>
+      <li>
+        <div class="tap"><img class="phone" loading="lazy" src="img/dark/gas-added.webp" width="640" height="1391" alt="The purple line now loops past a pin. The next turn is CA-82 North, and a card says ARCO on Calle Alondra was added as the next stop, 2 minutes extra."></div>
+        <div><h3>It reroutes you there</h3><p>The purple line now goes by the ARCO, and the next turn changes with it. The card says what it costs: 2 minutes. The button now shows a crossed-out pump.</p></div>
+      </li>
+      <li>
+        <div><img class="phone" loading="lazy" src="img/dark/gas-removed.webp" width="640" height="1391" alt="A card says the gas stop was removed. The next turn is the ramp onto US-101 South again."></div>
+        <div><h3>Tap again to cancel</h3><p>The gas stop is gone, and you are back on the way to US-101 South. Your other stops stay as they were.</p></div>
+      </li>
+    </ol>
     <div class="split">
-      <figure><img class="phone" loading="lazy" src="img/settings2.webp" width="640" height="1391" alt="Settings with a switch for each gas brand, CarPlay, and the fines for speeding."></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/settings2.webp" width="640" height="1391" alt="Settings with a switch for each gas brand, CarPlay, and the fines for speeding."></figure>
       <div class="lead">
-        <h2>A gas button that knows your brands</h2>
-        <p>Tap it during a drive and the best station ahead becomes your next stop, chosen for the least extra time. Tap again to leave it out. The rest of your route stays as it was.</p>
-        <p>Pick which brands it may use:</p>
+        <h3>Only the brands you like</h3>
+        <p>Pick them in Settings. The button skips the rest.</p>
         <ul class="brands"><li>76</li><li>ARCO</li><li>Chevron</li><li>Costco Gas</li><li>Mobil</li><li>Shell</li><li>SK</li><li>Valero</li></ul>
       </div>
     </div>
@@ -207,8 +232,8 @@
         <p>Light, dark, or whatever the iPhone is using. Choose the warning sound, the green sound, how far ahead of a camera they start, and the voice that reads your turns. Turn the voice off and the camera sounds still play.</p>
       </div>
       <div class="phones">
-        <figure><img class="phone" loading="lazy" src="img/settings1.webp" width="640" height="1391" alt="Settings for appearance, speed cameras, directions and gas stations."></figure>
-        <figure><img class="phone" loading="lazy" src="img/map-light.webp" width="640" height="1391" alt="The map in the light theme."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/settings1.webp" width="640" height="1391" alt="Settings for appearance, speed cameras, directions and gas stations."></figure>
+        <figure><img class="phone" data-opposite loading="lazy" src="img/light/map.webp" width="640" height="1391" alt="The same map in the app’s other theme."></figure>
       </div>
     </div>
     <ul class="more">
@@ -235,6 +260,6 @@
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County. Headings in Space Grotesk, under the SIL Open Font License.</p>
   <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. My Driving isn’t connected to Apple, the cities or the gas brands named here.</p>
 </footer>
-<script src="script.js?v=2c1235ca"></script>
+<script src="script.js?v=54cef8d1"></script>
 </body>
 </html>

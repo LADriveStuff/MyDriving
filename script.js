@@ -1,6 +1,25 @@
 const $ = (selector) => document.querySelector(selector);
 const icon = (name) => `<svg class="icon"><use href="#${name}"/></svg>`;
 
+// MARK: Theme
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
+  for (const button of $("#theme").children) button.setAttribute("aria-pressed", button.dataset.theme === theme);
+  const other = theme === "light" ? "dark" : "light";
+  for (const image of document.querySelectorAll("img.phone")) {
+    image.src = image.getAttribute("src").replace(/(light|dark)/, "opposite" in image.dataset ? other : theme);
+  }
+}
+$("#theme").addEventListener("click", ({ target }) => {
+  const theme = target.closest("button")?.dataset.theme;
+  if (!theme) return;
+  setTheme(theme);
+  try { localStorage.theme = theme; } catch {} // Private windows may refuse. The switch still works.
+});
+setTheme(document.documentElement.dataset.theme);
+
 // MARK: The live card, drawn the way the app draws it
 
 const roads = {
