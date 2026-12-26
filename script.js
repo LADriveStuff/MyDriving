@@ -76,7 +76,7 @@ $("#events").innerHTML = groups.map(([name, note, keys]) => `<div class="group">
 $("#lockturn").innerHTML = card(moments.close[2]);
 $("#lockcamera").innerHTML = card(moments.over[2]);
 
-// MARK: A link to each heading
+// MARK: A link to each main heading
 
 const base = location.href.split(/[?#]/)[0];
 
@@ -91,8 +91,8 @@ async function copy(text) {
   return isCopied;
 }
 
-for (const heading of document.querySelectorAll("h1, h2, h3")) {
-  const id = heading.id || heading.closest("section").id, words = heading.textContent.split(" "), last = words.pop();
+for (const heading of document.querySelectorAll("h1, h2")) {
+  const id = heading.closest("section").id, words = heading.textContent.split(" "), last = words.pop();
   const link = Object.assign(document.createElement("a"), { className: "copy", href: `#${id}`, title: "Copy link", innerHTML: icon("link") });
   link.setAttribute("aria-label", `Copy link to “${heading.textContent}”`);
   const end = Object.assign(document.createElement("span"), { className: "last", textContent: last });

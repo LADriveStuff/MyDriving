@@ -67,8 +67,6 @@ figcaption b { display: block; color: var(--ink); }
 .copy:hover, .copy.copied { color: var(--accent); border-color: currentColor; }
 .copy .icon { font-size: 1.05rem; stroke-width: 2.2; }
 .copy.copied::after { content: attr(data-note); position: absolute; right: -4px; bottom: calc(100% + 7px); padding: 6px 11px; border-radius: 99px; background: var(--ink); color: var(--page); }
-h3 .copy { width: 28px; height: 28px; margin-left: 8px; }
-h3 .copy .icon { font-size: .9rem; }
 .last { white-space: nowrap; } /* The button never stands on a line of its own. */
 section { scroll-margin-top: 48px; }
 h3[id] { scroll-margin-top: 90px; }
