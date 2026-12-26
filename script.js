@@ -94,11 +94,20 @@ function play() {
 play();
 repeat($("#shown"), 2500, play);
 
-$("#speed").addEventListener("input", ({ target }) => {
-  const isOver = target.value > 35;
-  $("#mph").textContent = target.value;
-  $("#banner").classList.toggle("over", isOver);
-  $("#hears").textContent = isOver ? "The warning sound repeats" : "The green sound played once. Now it’s quiet.";
+// Up to a camera too fast, down to the limit, and past it. At twice real speed, then again.
+const banner = $("#banner"), start = 900, end = -450, frame = 50;
+let ahead = start, mph = 46;
+repeat($("#approach"), frame, () => {
+  if (ahead <= end) [ahead, mph] = [start, 46];
+  if (ahead < 600) mph = Math.max(mph - 0.4, 33);
+  ahead -= mph * 1.467 * 2 * frame / 1000;
+  const isPassed = ahead <= 0;
+  banner.className = `banner ${isPassed ? "passed" : Math.round(mph) > 35 ? "over" : ""}`;
+  banner.querySelector("use").setAttribute("href", isPassed ? "#slight" : "#camera");
+  banner.querySelector(".where b").textContent = distance(isPassed ? 4900 + ahead : ahead);
+  banner.querySelector(".where span").textContent = isPassed ? "US-101 South" : "Blossom Hill Rd";
+  banner.querySelector(".now b").textContent = Math.round(mph);
+  $("#approach .car").style.left = `${(start - ahead) / (start - end) * 100}%`;
 });
 
 // MARK: The road down the page
@@ -160,10 +169,11 @@ function move() {
   if (html !== shown) $("#next").innerHTML = shown = html;
 }
 
-const feet = (pixels) => {
-  const far = Math.max(pixels, 0) * 1.5;
-  return far < 1000 ? `${Math.round(far / 50) * 50} ft` : `${(far / 5280).toFixed(1)} mi`;
-};
+/** As the app writes it. */
+function distance(feet) {
+  return feet < 1000 ? `${Math.max(Math.round(feet / 50) * 50, 50)} ft` : `${(feet / 5280).toFixed(1)} mi`;
+}
+const feet = (pixels) => distance(Math.max(pixels, 0) * 1.5);
 
 let waiting = false, resting;
 addEventListener("scroll", () => {

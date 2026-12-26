@@ -7,7 +7,7 @@
 <meta name="description" content="An iPhone app that finds good driving roads, warns about speed cameras and shows every turn live on CarPlay.">
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=019757ac">
+<link rel="stylesheet" href="style.css?v=2c1235ca">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,15 +103,17 @@
       <div>
         <div class="lead">
           <h2>Red until you slow down</h2>
-          <p>Near a camera, the banner shows your speed beside the limit. Over the limit it is red and the warning sound repeats. At or under the limit it turns green, plays a softer sound once, and goes quiet. Try it:</p>
+          <p>Near a camera, the banner shows your speed beside the limit. Over the limit it is red and the warning sound repeats. At or under the limit it turns green, plays a softer sound once, and goes quiet. Once you pass the camera, your next turn is back.</p>
         </div>
-        <div class="banner over" id="banner">
-          <svg class="icon"><use href="#camera"/></svg>
-          <div class="where"><b>600 ft</b>Blossom Hill Rd</div>
-          <div class="now"><b id="mph">46</b>mph</div>
-          <div class="sign"><small>LIMIT</small>35</div>
+        <div id="approach" role="img" aria-label="A car nears a camera at 46 mph in a 35 zone and the banner is red. It slows to 33 and the banner turns green. Past the camera, the next turn is shown.">
+          <div class="banner over" id="banner">
+            <svg class="icon"><use href="#camera"/></svg>
+            <div class="where"><b>900 ft</b><span>Blossom Hill Rd</span></div>
+            <div class="now"><b>46</b>mph</div>
+            <div class="sign"><small>LIMIT</small>35</div>
+          </div>
+          <div class="track"><i class="lens"><svg class="icon"><use href="#camera"/></svg></i><i class="car"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></i></div>
         </div>
-        <label class="speed"><span id="hears">The warning sound repeats</span><input id="speed" type="range" min="20" max="60" value="46" aria-label="Your speed in miles per hour"></label>
         <ul class="kinds">
           <li style="--c:#DC2626"><i></i><span><b>Issuing tickets.</b> Shows the speed it starts to cite at.</span></li>
           <li style="--c:#E8590C"><i></i><span><b>Warning period.</b> New cameras only send warnings at first.</span></li>
@@ -233,6 +235,6 @@
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County. Headings in Space Grotesk, under the SIL Open Font License.</p>
   <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. My Driving isn’t connected to Apple, the cities or the gas brands named here.</p>
 </footer>
-<script src="script.js?v=019757ac"></script>
+<script src="script.js?v=2c1235ca"></script>
 </body>
 </html>
