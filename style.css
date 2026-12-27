@@ -53,6 +53,7 @@ figure { margin: 0; display: grid; gap: 18px; justify-items: center; align-conte
 figcaption { color: var(--muted); font-size: .97rem; max-width: 300px; }
 figcaption b { display: block; color: var(--ink); }
 .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 34px; }
+.phones.three { max-width: 1010px; margin: 54px auto 0; }
 
 /* Start */
 #start { min-height: 100svh; padding-top: 36px; margin-bottom: 150px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
@@ -110,6 +111,7 @@ tbody tr { border-top: 1px solid var(--line); }
 tbody th { font-weight: 600; width: 26%; }
 td { color: var(--muted); }
 .ai { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; white-space: nowrap; border-radius: 99px; padding: 2px 9px; font: 600 .78rem/1.5 system-ui; color: var(--route); border: 1px solid currentColor; }
+.more + .topic { margin-top: 64px; }
 .levels { list-style: none; padding: 0; counter-reset: level; display: grid; gap: 22px; color: var(--muted); }
 .levels li { counter-increment: level; position: relative; padding-left: 58px; }
 .levels li::before { content: counter(level); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 700 1.05rem/1 var(--heading); background: var(--night); color: #fff; }
@@ -246,6 +248,7 @@ footer p { max-width: 80ch; margin-top: 10px; }
   .numbers b { font-size: 1.6rem; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }
   .phones .phone { box-shadow: 0 0 0 4px #17161a; }
+  .phones.three { grid-template-columns: minmax(0, 300px); justify-content: center; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .steps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
   .steps + .split { margin-top: 72px; }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=cc30ab3f">
+<link rel="stylesheet" href="style.css?v=aea36864">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -105,6 +105,31 @@
     </div>
   </section>
 
+  <section id="vibe" data-next="Vibe to Route" data-turn="spark">
+    <div class="lead">
+      <h2>AI-powered Vibe to Route</h2>
+      <p>Tap the sparkle and say what you feel like: how long, what to see, which roads, where to stop for coffee. You get a drive that starts and ends where you are, or goes where you said.</p>
+    </div>
+    <div class="phones three">
+      <figure><img class="phone" loading="lazy" src="img/dark/ask.webp" width="640" height="1391" alt="A text box on the map that says: Two hours of ocean and mountains, no freeways, coffee halfway. Below it the buttons Cancel and Find a drive."><figcaption><b>Say it your way</b>One sentence is enough.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/vibe.webp" width="640" height="1391" alt="AI Generated Route: 2 hours 5 minutes, 57 miles, with the labels 2 hours, Ocean, Mountains and No freeways, a coffee stop after 1 hour 13 minutes, and a closed road it skips."><figcaption><b>See what it understood</b>Tap a label to drop it, and the drive is planned again.</figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="img/dark/another.webp" width="640" height="1391" alt="Another route for the same words: 1 hour 36 minutes, 51 miles, with the notes Shorter than you asked for, and Different from last time: North Topanga Canyon Boulevard instead of Stunt Road."><figcaption><b>Ask for another one</b>Same wish, other roads, and what changed.</figcaption></figure>
+    </div>
+    <ul class="more">
+      <li><h3 id="vibe-words">AI reads, rules drive</h3><p>Apple’s AI on the iPhone only marks which words are a time, a place, a road, a view or a stop. The app then checks that every road and place is real, and fixed rules plan the route.</p></li>
+      <li><h3 id="vibe-real">Fits the real day</h3><p>Drives are timed with live traffic. Closed roads, hazards, roads you blocked and roads with a single lane are left out.</p></li>
+      <li><h3 id="vibe-honest">Says what didn’t work</h3><p>If it can’t use part of your sentence, or can’t fill the time, the card tells you.</p></li>
+    </ul>
+    <div class="topic"><div><h3 id="vibe-variety">Not the same drive every time</h3><p>The best roads nearby would win every time. These rules keep drives fresh without sending you down dull ones.</p></div>
+    <ol class="levels">
+      <li><b>It remembers good roads you drove</b>Only roads you really drove count, not ones you just looked at. The list stays on the phone and in your own backup.</li>
+      <li><b>They fade back in</b>A road you just drove counts for less. Half of that is gone after three weeks, so favorites return.</li>
+      <li><b>Half new, nearly as good</b>It aims for at least half fresh roads and at least 75% of the best drive’s quality. If that isn’t possible it settles for 65%, then 55%.</li>
+      <li><b>“Another one” steers away</b>It avoids the roads of the drives you just turned down.</li>
+      <li><b>Your word comes first</b>Roads you ask for by name are never held back. Routes you built yourself and normal trips stay as they are. A saved request is planned fresh each time.</li>
+      <li><b>It admits a repeat</b>When there aren’t enough other good roads nearby, it says “Much like last time”.</li>
+    </ol></div>
+  </section>
   <section id="routes" data-next="Saved routes" data-turn="left">
     <div class="split">
       <div class="lead">
@@ -178,7 +203,7 @@
       <div><h3 id="ai-words">What you see</h3><div class="banner caution"><svg class="icon"><use href="#warning"/></svg><div class="where"><b>0.5 mi</b><span>Debris on the road</span><small>2 inch metal debris</small></div></div></div>
     </div>
     <ul class="more">
-      <li><h3 id="ai-does">What the AI does</h3><p>It writes that one line, for hazards still ahead on your route. It works on the phone, so the notes and your route aren’t sent anywhere for it.</p></li>
+      <li><h3 id="ai-does">What the AI does</h3><p>It writes that one line, for hazards still ahead on your route. It works on the phone, so the notes and your route aren’t sent anywhere for it. It also reads your words for <a href="#vibe">Vibe to Route</a>.</p></li>
       <li><h3 id="ai-doesnt">What it doesn’t decide</h3><p>How bad a hazard is, whether to go around it, and which roads you take. Fixed rules do that, so the same facts always give the same answer. In a test of 49 route choices, the AI did no better.</p></li>
       <li><h3 id="ai-check">How it is kept honest</h3><p>Every number and longer word it writes has to be in the patrol’s notes. If not, or if the phone has no Apple Intelligence, you see the plain title, like “Debris on the road”.</p></li>
     </ul>
@@ -229,7 +254,7 @@
   <section id="switch" data-next="Change your mind" data-turn="winding">
     <div class="lead">
       <h2>Go for the good roads halfway there</h2>
-      <p>One button on the map, or on the <a href="#widget">CarPlay widget</a>, swaps the rest of your drive between regular and enthusiast, from wherever you are. Your stops stay the same.</p>
+      <p>One button on the map, or on the <a href="#widget">CarPlay widget</a>, swaps the rest of your drive between regular and enthusiast, from wherever you are. Your stops stay the same, except for gas: it finds the station that suits the new route.</p>
       <ul class="ways">
         <li><i><svg class="icon"><use href="#winding"/></svg></i>To the enthusiast route</li>
         <li><i><svg class="icon"><use href="#direct"/></svg></i>Back to the regular route</li>
@@ -355,8 +380,8 @@
       <p>Where everything comes from, what is already on the phone, and what is looked up live. Anything done by AI on the phone is marked <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span>.</p>
     </div>
 
-    <div class="topic"><div><h3 id="data-ai">AI on the phone</h3><p>Two jobs, both done by Apple’s models on the iPhone. Nothing is sent to an AI service.</p></div>
-    <div class="table" role="region" aria-labelledby="data-ai" tabindex="0"><table><thead><tr><th scope="col">What it does</th><th scope="col">When</th><th scope="col">What for</th></tr></thead><tbody><tr><th scope="row">Hazard descriptions <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></th><td data-label="When">During a drive, after each check of the Highway Patrol’s list, for new hazards ahead on your route</td><td data-label="What for">Turns dispatch shorthand into a line like “2 inch metal debris”. Needs an iPhone with Apple Intelligence.</td></tr><tr><th scope="row">Search by meaning <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></th><td data-label="When">While you type, when a name search finds too little and a word isn’t in the app’s list</td><td data-label="What for">Finds the closest kinds of places. Uses Apple’s built-in list of word meanings, which any iPhone has.</td></tr></tbody></table></div></div>
+    <div class="topic"><div><h3 id="data-ai">AI on the phone</h3><p>Three jobs, all done by Apple’s models on the iPhone. Nothing is sent to an AI service.</p></div>
+    <div class="table" role="region" aria-labelledby="data-ai" tabindex="0"><table><thead><tr><th scope="col">What it does</th><th scope="col">When</th><th scope="col">What for</th></tr></thead><tbody><tr><th scope="row">Hazard descriptions <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></th><td data-label="When">During a drive, after each check of the Highway Patrol’s list, for new hazards ahead on your route</td><td data-label="What for">Turns dispatch shorthand into a line like “2 inch metal debris”. Needs an iPhone with Apple Intelligence.</td></tr><tr><th scope="row">Search by meaning <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></th><td data-label="When">While you type, when a name search finds too little and a word isn’t in the app’s list</td><td data-label="What for">Finds the closest kinds of places. Uses Apple’s built-in list of word meanings, which any iPhone has.</td></tr><tr><th scope="row"><a href="#vibe">Vibe to Route</a> <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></th><td data-label="When">Once, when you ask for a drive in your own words</td><td data-label="What for">Marks which words are a time, a place, a road, a view or a stop. Fixed rules do the rest. Without Apple Intelligence, simpler rules read the sentence.</td></tr></tbody></table></div></div>
 
     <div class="topic"><div><h3 id="data-stored">Prepared ahead, stored in the app</h3><p>Built on a Mac and shipped with the app, so it works offline. No Apple AI was used here: scores come from map facts and fixed rules.</p></div>
     <div class="table" role="region" aria-labelledby="data-stored" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">How it was prepared</th></tr></thead><tbody><tr><th scope="row">Streets and places</th><td data-label="From">OpenStreetMap</td><td data-label="How it was prepared">454,000 streets and 1.3 million shops, sights and other places in California, in a list the phone can search as you type</td></tr><tr><th scope="row">Good driving roads</th><td data-label="From">OpenStreetMap, drivers’ favorites, and pages about single roads</td><td data-label="How it was prepared">1,534 roads, 11,100 miles, scored for bends, stops, side streets, scenery, lanes, width and pavement. Where the map was unsure, 14 roads were looked up one by one.</td></tr><tr><th scope="row">Gas stations</th><td data-label="From">OpenStreetMap, Overture Maps, state fuel tank permits</td><td data-label="How it was prepared">Compared with each other, so that closed or renamed stations are out</td></tr><tr><th scope="row">Speed cameras</th><td data-label="From">LADOT and SpeedAlertLA</td><td data-label="How it was prepared">241 cameras, for the first start without a connection</td></tr><tr><th scope="row">Freeway sensors</th><td data-label="From">Caltrans</td><td data-label="How it was prepared">About 9,500 places where speeds are measured, for the traffic backup</td></tr></tbody></table></div></div>
@@ -374,7 +399,7 @@
     </ol></div>
 
     <div class="topic"><div><h3 id="data-routing">Routes and traffic</h3><p>The two kinds of routes are planned in different ways.</p></div>
-    <div class="table" role="region" aria-labelledby="data-routing" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">How the way is chosen</th><th scope="col">Backup</th></tr></thead><tbody><tr><th scope="row">Regular</th><td data-label="How the way is chosen">TomTom’s fastest way with live traffic, on freeways and city streets. Then checked for closed and blocked roads, and hazards.</td><td data-label="Backup">OpenStreetMap’s routing server (OSRM) offers up to four ways. The app compares them with freeway speeds from Caltrans and crashes from the Highway Patrol. City streets have no live traffic then.</td></tr><tr><th scope="row">Enthusiast</th><td data-label="How the way is chosen">The app picks from its own good roads by fixed rules: the most enjoyable driving for the extra time, with some variety. OSRM joins them up. TomTom only says how long they take in traffic, and never changes the roads.</td><td data-label="Backup">The same roads, with a driving time that leaves out traffic</td></tr><tr><th scope="row">Around a blocked road</th><td data-label="How the way is chosen">TomTom looks for a way that stays clear of it.</td><td data-label="Backup">A second OpenStreetMap server (Valhalla)</td></tr></tbody></table></div></div>
+    <div class="table" role="region" aria-labelledby="data-routing" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">How the way is chosen</th><th scope="col">Backup</th></tr></thead><tbody><tr><th scope="row">Regular</th><td data-label="How the way is chosen">TomTom’s fastest way with live traffic, on freeways and city streets. Then checked for closed and blocked roads, and hazards.</td><td data-label="Backup">OpenStreetMap’s routing server (OSRM) offers up to four ways. The app compares them with freeway speeds from Caltrans and crashes from the Highway Patrol. City streets have no live traffic then.</td></tr><tr><th scope="row">Enthusiast</th><td data-label="How the way is chosen">The app picks from its own good roads by fixed rules: the most enjoyable driving for the extra time, with some variety. OSRM joins them up. TomTom only says how long they take in traffic, and never changes the roads.</td><td data-label="Backup">The same roads, with a driving time that leaves out traffic</td></tr><tr><th scope="row"><a href="#vibe">Vibe to Route</a></th><td data-label="How the way is chosen">Same roads and rules as enthusiast, but it fills the time you asked for and favors roads you haven’t driven lately. For “no freeways”, TomTom joins them up.</td><td data-label="Backup">As for enthusiast. “No freeways” needs TomTom.</td></tr><tr><th scope="row">Around a blocked road</th><td data-label="How the way is chosen">TomTom looks for a way that stays clear of it.</td><td data-label="Backup">A second OpenStreetMap server (Valhalla)</td></tr></tbody></table></div></div>
 
     <div class="topic"><div><h3 id="sent">What each service is sent</h3><p>The app has no server of its own and no account. As with any website, these services also see your internet address.</p></div>
     <div class="table" role="region" aria-labelledby="sent" tabindex="0"><table><thead><tr><th scope="col">Service</th><th scope="col">What it gets</th></tr></thead><tbody><tr><th scope="row">TomTom</th><td data-label="What it gets">Your starting point and stops for a route, points along it for an enthusiast one, or your position and direction when it makes a new one during a drive. For a search, the words and where you are.</td></tr><tr><th scope="row">OpenStreetMap’s routing servers</th><td data-label="What it gets">The points to drive between, and which way you are heading</td></tr><tr><th scope="row">OpenStreetMap’s search</th><td data-label="What it gets">The words you searched for, only when you press Search. For the corner of two streets, also roughly where you are. For a road you block, its name.</td></tr><tr><th scope="row">LA County’s address finder</th><td data-label="What it gets">The address or corner you type</td></tr><tr><th scope="row">OpenFreeMap</th><td data-label="What it gets">Which part of the map you look at</td></tr><tr><th scope="row">Caltrans, Highway Patrol, LADOT, SpeedAlertLA</th><td data-label="What it gets">Nothing about you. The app downloads their lists and compares them with your route on the phone.</td></tr></tbody></table></div></div>
