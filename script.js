@@ -55,6 +55,9 @@ const moments = {
   far: ["Further on", "A dot on the road, no warning yet.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14, eta }],
   over: ["Too fast", "Red. The warning sound repeats.", { symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ramp }],
   within: ["At or under the limit", "Green. One soft sound, then quiet.", { symbol: "camera", distance: "600 ft", title: "Blossom Hill Rd", speed: 33, limit: 35, pace: "within", then: ramp }],
+  debris: ["Something on the road", "Orange. How far, and what it is.", { symbol: "warning", distance: "0.5 mi", title: "Debris on the road", pace: "caution", then: ["slight", "1.4 mi · US-101 South"] }],
+  tree: ["Nearly there", "Your next turn stays below it.", { symbol: "tree", distance: "700 ft", title: "Tree on the road", pace: "caution", then: ["right", "0.8 mi · Bernal Rd"] }],
+  around: ["A way around it", "The new route says why.", { symbol: "tree", title: "Going around: tree on the road" }],
   gas: ["Gas stop", "Your next stop after you tap gas.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left", eta }],
   stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight", eta }],
   arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend", eta: "9:42 AM" }],
@@ -66,6 +69,7 @@ const moments = {
 const groups = [
   ["Turns", "What’s next, how far, the shape of the road, and your arrival time.", ["turn", "close", "long"]],
   ["Cameras", "Your speed beside the limit, in red or green.", ["far", "over", "within"]],
+  ["Road hazards", "Trees, rocks, floods, debris and crashes ahead.", ["debris", "tree", "around"]],
   ["Stops", "Everywhere you asked to go.", ["gas", "stop", "arriving"]],
   ["Without a next turn", "Before the route, off the route, or with no route.", ["settingOff", "again", "free"]],
   ["When something is missing", "It says so, and never shows old numbers as new.", ["stale", "off"]],
@@ -145,7 +149,7 @@ $("#kind").addEventListener("click", ({ target }) => {
 });
 
 // A drive on the CarPlay screen, one moment after another.
-const drive = ["settingOff", "turn", "over", "within", "close", "gas", "again", "arriving"];
+const drive = ["settingOff", "turn", "over", "within", "close", "debris", "gas", "again", "arriving"];
 let moment = 0;
 function play() {
   const [name, , state] = moments[drive[moment++ % drive.length]];
