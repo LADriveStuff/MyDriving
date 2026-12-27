@@ -7,9 +7,8 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
   for (const button of $("#theme").children) button.setAttribute("aria-pressed", button.dataset.theme === theme);
-  const other = theme === "light" ? "dark" : "light";
   for (const image of document.querySelectorAll("img.phone")) {
-    image.src = image.getAttribute("src").replace(/(light|dark)/, "opposite" in image.dataset ? other : theme);
+    image.src = image.getAttribute("src").replace(/(light|dark)/, theme);
   }
 }
 $("#theme").addEventListener("click", ({ target }) => {
