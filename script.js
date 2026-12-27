@@ -7,9 +7,14 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
   for (const button of $("#theme").children) button.setAttribute("aria-pressed", button.dataset.theme === theme);
-  for (const image of document.querySelectorAll("img.phone")) {
+  for (const image of document.querySelectorAll("img.phone:not([data-look])")) {
     image.src = image.getAttribute("src").replace(/(light|dark)/, theme);
   }
+  showLook(theme);
+}
+// The settings section shows both looks in turn, starting with the page's own.
+function showLook(theme) {
+  for (const image of document.querySelectorAll("[data-look]")) image.classList.toggle("on", image.dataset.look === theme);
 }
 $("#theme").addEventListener("click", ({ target }) => {
   const theme = target.closest("button")?.dataset.theme;
@@ -140,6 +145,7 @@ function show(kind) {
     if (element.matches("button")) element.setAttribute("aria-pressed", isShown); else element.classList.toggle("on", isShown);
   }
 }
+repeat($("#settings .phones"), 2000, () => showLook($("#settings .on").dataset.look === "dark" ? "light" : "dark"));
 const stopFlipping = repeat($("#roads"), 2000, () => show($("#roads .on").dataset.kind === "regular" ? "enthusiast" : "regular"));
 $("#kind").addEventListener("click", ({ target }) => {
   if (!target.dataset.kind) return;
