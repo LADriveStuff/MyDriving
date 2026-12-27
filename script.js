@@ -66,7 +66,6 @@ const moments = {
   stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight", eta }],
   arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend", eta: "9:42 AM" }],
   again: ["Missed a turn", "It looks for a new way by itself.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
-  free: ["Free drive", "No route, just camera warnings.", { symbol: "waves", title: "Watching for cameras ahead" }],
   stale: ["No fresh update", "Old numbers disappear.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
   off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → My Driving." }],
 };
@@ -75,7 +74,7 @@ const groups = [
   ["Cameras", "Your speed beside the limit, in red or green.", ["far", "over", "within"]],
   ["Road hazards", "Trees, rocks, floods, debris and crashes ahead.", ["debris", "tree", "around"]],
   ["Stops", "Everywhere you asked to go.", ["gas", "stop", "arriving"]],
-  ["Without a next turn", "Before the route, off the route, or with no route.", ["settingOff", "again", "free"]],
+  ["Without a next turn", "Before the route, or off it.", ["settingOff", "again"]],
   ["When something is missing", "It says so, and never shows old numbers as new.", ["stale", "off"]],
 ];
 

@@ -4,10 +4,10 @@
 /* What shows a dark screen, like CarPlay, stays dark in both themes. */
 :root, .screen, .lock {
   color-scheme: dark; color: var(--ink);
-  --page: #242327; --card: #323136; --line: rgb(255 255 255 / .12); --night: #413F48; --dusk: #1F1633;
+  --page: #242327; --card: #231D31; --line: rgb(255 255 255 / .12); --night: #32294A; --dusk: #1F1633;
   --ink: #F6F4F2; --muted: #CBC8CE; --accent: #FFB27A; --red: #E9524E; --red-text: #FF8F85; --route: #B99BFF;
   --over: #D32F2F; --within: #15803D; --caution: #A84A06;
-  --road: #413F48; --casing: rgb(255 255 255 / .07); --track: #323136; --thumb: #6D6C73;
+  --road: #413F48; --casing: rgb(255 255 255 / .07); --track: #231D31; --thumb: #6D6C73;
   --gutter: clamp(20px, 9vw, 130px);
   --heading: "Space Grotesk", system-ui, sans-serif;
 }
