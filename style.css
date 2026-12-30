@@ -170,19 +170,20 @@ td { color: var(--muted); }
 .live.within { background-color: var(--within); }
 .live.caution { background-color: var(--caution); }
 .live .way { position: absolute; inset: 0; width: 100%; height: 100%; mask: linear-gradient(90deg, transparent 60%, #000 76%); }
-.live .words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .8cqw; padding: 0 6.5cqw; }
-.live .top { display: flex; align-items: center; gap: 3cqw; font: 700 13.4cqw/1.1 var(--heading); white-space: nowrap; }
-.live .top .icon { font-size: 12.5cqw; }
+/* One unit for everything in a card, so a smaller card is one number. Not zoom: Firefox zooms these sizes differently. */
+.live .words { --u: 1cqw; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(.8 * var(--u)); padding: 0 calc(6.5 * var(--u)); }
+.live .top { display: flex; align-items: center; gap: calc(3 * var(--u)); font: 700 calc(13.4 * var(--u))/1.1 var(--heading); white-space: nowrap; }
+.live .top .icon { font-size: calc(12.5 * var(--u)); }
 .live .top .gap { flex: 1; }
-.live .top em { font-style: normal; background: #fff; color: #000; border-radius: 3cqw; padding: 0 3cqw; font-size: 11cqw; line-height: 1.25; }
-.live .title { display: flex; align-items: center; gap: 2.4cqw; font-weight: 600; font-size: 8.7cqw; line-height: 1.2; }
-.live .beside { padding-right: 27cqw; }
-.live .long { font-size: 7.6cqw; }
-.live .second { font-size: 7.4cqw; font-weight: 500; display: flex; align-items: center; gap: 2.4cqw; white-space: nowrap; }
+.live .top em { font-style: normal; background: #fff; color: #000; border-radius: calc(3 * var(--u)); padding: 0 calc(3 * var(--u)); font-size: calc(11 * var(--u)); line-height: 1.25; }
+.live .title { display: flex; align-items: center; gap: calc(2.4 * var(--u)); font-weight: 600; font-size: calc(8.7 * var(--u)); line-height: 1.2; }
+.live .beside { padding-right: calc(27 * var(--u)); }
+.live .long { font-size: calc(7.6 * var(--u)); }
+.live .second { font-size: calc(7.4 * var(--u)); font-weight: 500; display: flex; align-items: center; gap: calc(2.4 * var(--u)); white-space: nowrap; }
 .live .eta { opacity: .85; font-variant-numeric: tabular-nums; }
-.live .words:has(.long + .eta) { zoom: .88; }
+.live .words:has(.long + .eta) { --u: .88cqw; }
 .wide .live { aspect-ratio: 3.9; }
-.wide .live .words { zoom: .56; }
+.wide .live .words { --u: .56cqw; }
 .lock { border-radius: 38px; border: 1px solid var(--line); background: linear-gradient(170deg, #3b2d63, #17131f 70%); padding: 20px 14px 14px; display: grid; gap: 24px; width: 100%; max-width: 400px; justify-self: center; }
 .lock time { font: 700 4.4rem/1 var(--heading); text-align: center; margin-bottom: 60px; }
 .island { justify-self: center; background: #000; border-radius: 99px; display: flex; justify-content: space-between; align-items: center; width: 230px; height: 38px; padding: 0 14px; font-weight: 600; font-size: .95rem; }
@@ -211,6 +212,14 @@ footer p { max-width: 80ch; margin-top: 10px; }
 #next { transition: opacity .3s; }
 #next.away { opacity: 0; }
 
+/* On phones and tablets the road is straight, and the car is held by the browser itself: moved by the script, it would trail the finger. */
+@media (max-width: 780px), (pointer: coarse) {
+  #road { display: none; }
+  #lane { position: absolute; inset: 0 auto 0 29px; width: 14px; overflow-y: clip; background: linear-gradient(var(--road), var(--road)) center / 6px no-repeat, var(--casing); }
+  #car { position: sticky; top: calc(45svh - 16px); width: 32px; height: 32px; margin: 0 -9px; }
+  #car svg { width: 17px; rotate: 180deg; }
+  #car::before { content: ""; position: absolute; bottom: 100%; left: 13px; width: 6px; height: 100lvh; background: var(--route); }
+}
 @media (max-width: 1080px) { .cars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 780px) {
   .split, #start { grid-template-columns: minmax(0, 1fr); }
@@ -218,12 +227,9 @@ footer p { max-width: 80ch; margin-top: 10px; }
   section { margin-bottom: 140px; padding-left: 42px; padding-right: 20px; }
   footer { padding-left: 42px; padding-right: 20px; }
   #start { padding-top: 26px; gap: 48px; }
+  #lane { left: 12px; }
   #theme { top: 10px; left: 3px; padding: 2px; }
   #theme button { min-width: 30px; height: 36px; }
-  #car { width: 32px; height: 32px; margin: -16px; }
-  #car svg { width: 17px; }
-  #road .casing { stroke-width: 14; }
-  #road .way, #road .driven { stroke-width: 6; }
   .numbers { gap: 14px 24px; }
   .numbers b { font-size: 1.6rem; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }

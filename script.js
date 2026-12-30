@@ -149,15 +149,16 @@ repeat($("#approach"), frame, () => {
 
 const main = $("main"), road = $("#road"), way = road.querySelector(".way"), driven = road.querySelector(".driven"), car = $("#car");
 const sections = [...document.querySelectorAll("main section")];
+const isStraight = matchMedia("(max-width: 780px), (pointer: coarse)"); // The styles alone keep the car in place there.
 let length = 0, places = [], shown = "", speed = 0, last = { y: scrollY, time: performance.now() };
 
 /** Down the side margins, crossing over between sections. Always downwards, so every height has one point. */
 function layRoad() {
-  const width = main.clientWidth, isNarrow = width < 780;
-  const side = isNarrow ? 19 : Math.max(26, Math.min(width * 0.045, (width - 1360) / 2 + 65));
-  const x = (index) => (isNarrow || index % 2 === 0 ? side : width - side);
-  let line = `M${x(0)} 0`;
   places = sections.map((section) => section.offsetTop);
+  if (isStraight.matches) { car.style.transform = ""; return move(); }
+  const width = main.clientWidth, side = Math.max(26, Math.min(width * 0.045, (width - 1360) / 2 + 65));
+  const x = (index) => (index % 2 === 0 ? side : width - side);
+  let line = `M${x(0)} 0`;
   sections.forEach((section, index) => {
     const top = section.offsetTop, bottom = top + section.offsetHeight, next = sections[index + 1];
     line += `V${bottom + 10}`;
@@ -178,15 +179,20 @@ function along(height) {
   return low;
 }
 
-function move() {
-  if (!length) return; // Opened partway down, before there is a road.
+/** Puts the car on the road, and says how far down the page it is. */
+function drive() {
   const reach = document.documentElement.scrollHeight - innerHeight;
   const height = Math.min(scrollY + innerHeight * (0.3 + 0.35 * (scrollY / Math.max(reach, 1))), main.offsetHeight - 24);
   const at = along(height), here = way.getPointAtLength(at), ahead = way.getPointAtLength(Math.min(at + 6, length));
   const angle = at + 6 < length ? Math.atan2(ahead.y - here.y, ahead.x - here.x) * 180 / Math.PI + 90 : 180;
   car.style.transform = `translate(${here.x}px, ${here.y}px) rotate(${angle}deg)`;
   driven.style.strokeDasharray = `${at} ${length}`;
+  return height;
+}
 
+function move() {
+  if (!places.length) return; // Opened partway down, before there is a road.
+  const height = isStraight.matches ? scrollY + innerHeight * 0.45 : drive();
   const next = places.findIndex((top) => top > height), current = sections[next < 0 ? sections.length - 1 : next - 1];
   // The CarPlay picture shows the card itself.
   $("#next").classList.toggle("away", current?.id === "carplay");

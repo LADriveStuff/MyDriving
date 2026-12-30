@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png?v=6">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=3bcb7056">
+<link rel="stylesheet" href="style.css?v=cceb1378">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,7 +40,7 @@
 
 <main>
   <svg id="road" aria-hidden="true"><path class="casing"/><path class="way"/><path class="driven"/></svg>
-  <div id="car" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></div>
+  <div id="lane" aria-hidden="true"><div id="car"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></div></div>
 
   <section id="start" data-next="Start">
     <div class="lead">
@@ -355,12 +355,12 @@
       </div>
     </div>
     <div class="cars">
-      <figure><img class="car" loading="lazy" src="img/car/map.webp?v=1" width="800" height="480" alt="CarPlay with the map of Santa Monica, cameras as red and orange dots, and round buttons for Camera Only, a new route, settings and moving the map."><figcaption><b>The map</b>Cameras around you. Search, AI requests, routes and history are along the top.</figcaption></figure>
-      <figure><img class="car" loading="lazy" src="img/car/preview.webp?v=1" width="800" height="480" alt="The route Mulholland Morning on the map, with 1 hour 17 minutes, 48 miles, 30 minutes extra, 1 camera, and a Go button."><figcaption><b>Before you go</b>Arrival, time and miles, what the good roads add, and the cameras on the way.</figcaption></figure>
-      <figure><img class="car" loading="lazy" src="img/car/routes.webp?v=1" width="800" height="480" alt="The list of saved routes: Mulholland Morning and Beach Run, with New route above them."><figcaption><b>Your routes</b>Start a saved one, or plan a new one with stops.</figcaption></figure>
-      <figure><img class="car" loading="lazy" src="img/car/history.webp?v=1" width="800" height="480" alt="The list of past drives with distance, time and date, each with a small chart of its speeds."><figcaption><b>History</b>Your last drives, each with its speeds at a glance.</figcaption></figure>
-      <figure><img class="car" loading="lazy" src="img/car/past.webp?v=1" width="800" height="480" alt="The drive Mulholland Morning: top speed 74 mph, and columns in five colors for the share of each speed by time and by miles."><figcaption><b>One drive</b>Top speed, and how much of it you spent at each speed.</figcaption></figure>
-      <figure><img class="car" loading="lazy" src="img/car/dashboard.webp?v=1" width="800" height="480" alt="The CarPlay Dashboard with the map and arrival time on the left, and the next turn and the music controls on the right."><figcaption><b>Beside your music</b>On CarPlay’s own Dashboard: the map, your arrival time and the next turn.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-map.webp?v=1" width="800" height="480" alt="CarPlay with the map of Santa Monica, cameras as red and orange dots, and round buttons for Camera Only, a new route, settings and moving the map."><figcaption><b>The map</b>Cameras around you. Search, AI requests, routes and history are along the top.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-preview.webp?v=1" width="800" height="480" alt="The route Mulholland Morning on the map, with 1 hour 17 minutes, 48 miles, 30 minutes extra, 1 camera, and a Go button."><figcaption><b>Before you go</b>Arrival, time and miles, what the good roads add, and the cameras on the way.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-routes.webp?v=1" width="800" height="480" alt="The list of saved routes: Mulholland Morning and Beach Run, with New route above them."><figcaption><b>Your routes</b>Start a saved one, or plan a new one with stops.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-history.webp?v=1" width="800" height="480" alt="The list of past drives with distance, time and date, each with a small chart of its speeds."><figcaption><b>History</b>Your last drives, each with its speeds at a glance.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-past.webp?v=1" width="800" height="480" alt="The drive Mulholland Morning: top speed 74 mph, and columns in five colors for the share of each speed by time and by miles."><figcaption><b>One drive</b>Top speed, and how much of it you spent at each speed.</figcaption></figure>
+      <figure><img class="car" loading="lazy" src="img/dark/car-dashboard.webp?v=1" width="800" height="480" alt="The CarPlay Dashboard with the map and arrival time on the left, and the next turn and the music controls on the right."><figcaption><b>Beside your music</b>On CarPlay’s own Dashboard: the map, your arrival time and the next turn.</figcaption></figure>
     </div>
     <ul class="more">
       <li><h3 id="carplay-buttons">The same buttons</h3><p>Gas, regular or enthusiast, the compass and back to your car are on the map during a drive.</p></li>
@@ -456,6 +456,6 @@
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Camera locations from LADOT and other cities. Closures from Caltrans and LA County, hazards from the California Highway Patrol, traffic from TomTom. Headings in Space Grotesk, under the SIL Open Font License.</p>
   <p>Screens show example routes. Camera locations and limits can be out of date, so go by the signs on the road. Apple, CarPlay and iPhone are trademarks of Apple Inc. Joyway isn’t connected to Apple, the cities or the gas brands named here.</p>
 </footer>
-<script src="script.js?v=3bcb7056"></script>
+<script src="script.js?v=cceb1378"></script>
 </body>
 </html>
