@@ -161,7 +161,7 @@ td { color: var(--muted); }
 .dash > * { border-radius: 18px; overflow: hidden; min-width: 0; }
 .rail { background: rgb(0 0 0 / .45); display: flex; flex-direction: column; align-items: center; gap: 7%; padding: 12% 0; font-weight: 600; font-size: clamp(.6rem, 1.4vw, 1rem); }
 .rail i { width: 56%; aspect-ratio: 1; border-radius: 24%; background: var(--night); }
-.rail i:first-of-type { background: url(img/icon.png) center / cover; }
+.rail i:first-of-type { background: url(img/icon.png?v=6) center / cover; }
 .pane { background: #20344a; }
 .pane svg { width: 100%; height: 100%; display: block; }
 .tiles { display: grid; grid-template: .8fr .9fr 1fr / minmax(0, 1fr); gap: inherit; overflow: visible !important; border-radius: 0 !important; }

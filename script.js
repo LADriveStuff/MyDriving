@@ -68,7 +68,7 @@ const moments = {
   again: ["Missed a turn", "It looks for a new way by itself.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
   only: ["Camera Only", "No route, just camera warnings.", { symbol: "waves", title: "Watching for cameras ahead" }],
   stale: ["No fresh update", "Old numbers disappear.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
-  off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → My Driving." }],
+  off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → Joyway." }],
 };
 const groups = [
   ["Turns", "What’s next, how far, the shape of the road, and your arrival time.", ["turn", "close", "long"]],
