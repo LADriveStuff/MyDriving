@@ -7,8 +7,8 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
   for (const button of $("#theme").children) button.setAttribute("aria-pressed", button.dataset.theme === theme);
-  for (const image of document.querySelectorAll("img.phone:not([data-look])")) {
-    image.src = image.getAttribute("src").replace(/(light|dark)/, theme);
+  for (const image of document.querySelectorAll("img:is(.phone, .car):not([data-look])")) {
+    image.src = image.getAttribute("src").replace(/\/(light|dark)\//, `/${theme}/`);
   }
   showLook(theme);
 }
@@ -50,39 +50,8 @@ function card({ symbol, distance = "", title, road, limit, speed, pace = "", the
     ${then ? `<span class="second">${icon(then[0])}${then[1]}</span>` : eta ? `<span class="second eta">ETA ${eta}</span>` : ""}</span></span>`;
 }
 
-const eta = "10:24 AM", ramp = ["slight", "1.1 mi · US-101 South"];
-const moments = {
-  settingOff: ["Setting off", "Until you are on your route.", { symbol: "line", title: "Head for the purple line", road: "winding" }],
-  turn: ["Next turn", "How far it is, and when you arrive.", { symbol: "slight", distance: "1.4 mi", title: "US-101 South", road: "straight", eta }],
-  close: ["Almost there", "The bend comes down to meet you.", { symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp", eta }],
-  long: ["Long road name", "Two lines, clear of the road.", { symbol: "right", distance: "0.8 mi", title: "Silver Creek Valley Place", road: "right", eta }],
-  far: ["Further on", "A dot on the road, no warning yet.", { symbol: "left", distance: "0.6 mi", title: "Bernal Rd", road: "bend", cameraAt: 14, eta }],
-  over: ["Too fast", "Red. The warning sound repeats.", { symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ramp }],
-  within: ["At or under the limit", "Green. One soft sound, then quiet.", { symbol: "camera", distance: "600 ft", title: "Blossom Hill Rd", speed: 33, limit: 35, pace: "within", then: ramp }],
-  debris: ["Something on the road", "Orange. How far, and what it is.", { symbol: "warning", distance: "0.5 mi", title: "Debris on the road", pace: "caution", then: ["slight", "1.4 mi · US-101 South"] }],
-  tree: ["Nearly there", "Your next turn stays below it.", { symbol: "tree", distance: "700 ft", title: "Tree on the road", pace: "caution", then: ["right", "0.8 mi · Bernal Rd"] }],
-  around: ["A way around it", "The new route says why.", { symbol: "tree", title: "Going around: tree on the road" }],
-  gas: ["Gas stop", "Your next stop after you tap gas.", { symbol: "fuel", distance: "500 ft", title: "ARCO", road: "left", eta }],
-  stop: ["Your own stops", "The places you added, in order.", { symbol: "pin", distance: "0.3 mi", title: "Grand Central Market", road: "straight", eta }],
-  arriving: ["Arriving", "The end of the drive.", { symbol: "flag", distance: "0.2 mi", title: "Garlic World", road: "bend", eta: "9:42 AM" }],
-  again: ["Missed a turn", "It looks for a new way by itself.", { symbol: "again", title: "Finding a new way…", road: "winding" }],
-  only: ["Camera Only", "No route, just camera warnings.", { symbol: "waves", title: "Watching for cameras ahead" }],
-  stale: ["No fresh update", "Old numbers disappear.", { symbol: "camera", title: "Blossom Hill Rd", limit: 35, pace: "over", then: ["slight", "US-101 South"] }],
-  off: ["Location is off", "Says how to turn it on.", { symbol: "nowhere", title: "Location is off. Turn it on in Settings → Joyway." }],
-};
-const groups = [
-  ["Turns", "What’s next, how far, the shape of the road, and your arrival time.", ["turn", "close", "long"]],
-  ["Cameras", "Your speed beside the limit, in red or green.", ["far", "over", "within"]],
-  ["Road hazards", "Trees, rocks, floods, debris and crashes ahead.", ["debris", "tree", "around"]],
-  ["Stops", "Everywhere you asked to go.", ["gas", "stop", "arriving"]],
-  ["Without a next turn", "Before the route, off it, or with no route.", ["settingOff", "again", "only"]],
-  ["When something is missing", "It says so, and never shows old numbers as new.", ["stale", "off"]],
-];
-
-$("#events").innerHTML = groups.map(([name, note, keys]) => `<div class="group"><div><h3 id="card-${name.split(" ").pop().toLowerCase()}">${name}</h3><p>${note}</p></div><ul>${
-  keys.map((key) => `<li>${card(moments[key][2])}<div><b>${moments[key][0]}</b>${moments[key][1]}</div></li>`).join("")}</ul></div>`).join("");
-$("#lockturn").innerHTML = card(moments.close[2]);
-$("#lockcamera").innerHTML = card(moments.over[2]);
+$("#lockturn").innerHTML = card({ symbol: "slight", distance: "400 ft", title: "US-101 South", road: "ramp", eta: "10:24 AM" });
+$("#lockcamera").innerHTML = card({ symbol: "camera", distance: "900 ft", title: "Blossom Hill Rd", speed: 46, limit: 35, pace: "over", then: ["slight", "1.1 mi · US-101 South"] });
 
 // MARK: A link to each main heading
 
@@ -153,16 +122,12 @@ $("#kind").addEventListener("click", ({ target }) => {
   show(target.dataset.kind);
 });
 
-// A drive on the CarPlay screen, one moment after another.
-const drive = ["settingOff", "turn", "over", "within", "close", "debris", "gas", "again", "arriving"];
+// A drive on the CarPlay screen, one moment after another, with its words below.
 let moment = 0;
-function play() {
-  const [name, , state] = moments[drive[moment++ % drive.length]];
-  $("#shown").innerHTML = card(state);
-  $("#moment").textContent = name;
-}
-play();
-repeat($("#shown"), 2500, play);
+repeat($("#onroad"), 2500, () => {
+  moment = (moment + 1) % $("#onroad .flip").children.length;
+  for (const part of $("#onroad").children) [...part.children].forEach((child, index) => child.classList.toggle("on", index === moment));
+});
 
 // Up to a camera too fast, down to the limit, and past it. At twice real speed, then again.
 const banner = $("#banner"), start = 900, end = -450, frame = 50;
