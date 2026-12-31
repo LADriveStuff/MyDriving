@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242327">
 <link rel="icon" href="img/icon.png?v=6">
 <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light" } catch {}</script>
-<link rel="stylesheet" href="style.css?v=cceb1378">
+<link rel="stylesheet" href="style.css?v=6d8ca646">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -56,13 +56,13 @@
     <div class="split">
       <div class="lead">
         <h2>Type a name and go</h2>
-        <p>Results show up as you type, nearest first, because the list of places is stored on the phone. Look for a shop, “coffee”, a corner like “Sunset &amp; Western”, or a street address. Addresses it doesn’t know can be looked up online.</p>
+        <p>Results show up as you type, nearest first, because the list of places is stored on the phone. Look for a shop, “coffee”, a corner like “Sunset &amp; Western”, or a street address. Addresses and places it doesn’t know, anywhere in the country, are looked up online.</p>
         <p>Highways work anywhere in the country, however you write them: “73”, “CA-73” or “the 405”. So do their interchanges, like I-405 South and CA-73.</p>
         <p>Every result has its own Go button, so directions start with one tap.</p>
       </div>
       <div class="phones">
         <figure><img class="phone" loading="lazy" src="img/dark/search.webp?v=5" width="640" height="1391" alt="Search results for coffee, each with a distance and a Go button."></figure>
-        <figure><img class="phone" loading="lazy" src="img/dark/map.webp?v=5" width="640" height="1391" alt="The map of Los Angeles with speed cameras as colored dots, and buttons for an AI drive, settings, Camera Only and planning a route."></figure>
+        <figure><img class="phone" loading="lazy" src="img/dark/map.webp?v=6" width="640" height="1391" alt="The map of Los Angeles with speed cameras as colored dots, slow roads in yellow and red, and buttons for an AI drive, settings, Camera Only and planning a route."></figure>
       </div>
     </div>
   </section>
@@ -109,7 +109,7 @@
     </div>
     <ul class="more">
       <li><h3 id="vibe-words">AI reads, rules drive</h3><p>Apple’s AI on the iPhone only marks which words are a time, the start, the end, an area, a road, a view or a stop. The app then checks that every road and place is real, and fixed rules plan the route. Name any town, mountain, park or lake in California and the drive goes through it. Say “going south” or “up the coast” and it picks good roads on that side.</p></li>
-      <li><h3 id="vibe-real">Fits the real day</h3><p>Drives are timed with live traffic, and several stops are spread over the whole drive. Closed roads, hazards, roads you blocked and roads with a single lane are left out.</p></li>
+      <li><h3 id="vibe-real">Fits the real day</h3><p>Drives are timed with live traffic, and several stops are spread over the whole drive. Closed roads, hazards, roads you blocked and roads with a single lane are left out. After a stop it comes back another way, if there is one that costs at most ten more minutes.</p></li>
       <li><h3 id="vibe-honest">Says what didn’t work</h3><p>If it can’t use part of your sentence, the card tells you. Ask it something that isn’t a drive, like “what is 2+2”, and it says so instead of making up a route.</p></li>
     </ul>
     <div class="topic"><div><h3 id="vibe-variety">Not the same drive every time</h3><p>The best roads nearby would win every time. These rules keep drives fresh without sending you down dull ones.</p></div>
@@ -118,7 +118,7 @@
       <li><b>They fade back in</b>A road you just drove counts for less. Half of that is gone after three weeks, so favorites return.</li>
       <li><b>Half new, nearly as good</b>It aims for at least half fresh roads and at least 75% of the best drive’s quality. If that isn’t possible it settles for 65%, then 55%.</li>
       <li><b>“Another one” steers away</b>It avoids the roads of the drives you just turned down.</li>
-      <li><b>Your word comes first</b>Roads you ask for by name are never held back. Routes you built yourself and normal trips stay as they are. A saved request is planned fresh each time.</li>
+      <li><b>Your word comes first</b>Roads you ask for by name are never held back. Routes you built yourself and normal trips stay as they are. A drive you save keeps its roads.</li>
     </ol></div>
   </section>
   <section id="routes" data-next="Saved routes" data-turn="left">
@@ -126,7 +126,7 @@
       <div class="lead">
         <h2>Build it once, drive it whenever</h2>
         <p>String together shops, places and cross streets, drag them into order, and save the route under a name. After that it is one tap from the Routes tab, or from the car.</p>
-        <p>The roads between your stops are worked out fresh each time, so a saved route never goes out of date.</p>
+        <p>Go takes you along the exact route you saved, with the same good roads, as regular or enthusiast. From somewhere else, it leads you back to them. Only a closed or blocked road makes it plan another way.</p>
         <p>The cards are Liquid Glass over a quiet street map, and follow the iPhone’s own transparency settings.</p>
       </div>
       <div class="phones">
@@ -156,12 +156,26 @@
         <h2>Knows the traffic before you leave</h2>
         <p>Every route is checked against live traffic, on freeways and city streets. A regular route takes the quickest way right now, and tells you how many minutes traffic adds and where most of them are.</p>
         <p>An enthusiast route keeps its good roads. Traffic only changes how long it says they take.</p>
+        <p>If you wait before you tap Go, traffic is checked again. During the drive it is checked every five minutes.</p>
         <h3 id="eta">Your arrival time, all the way there</h3>
         <p>It is at the bottom of the map with the minutes and miles left, and on the car’s screen in CarPlay. Miss a turn, add gas or switch routes, and it is worked out again with the traffic at that moment.</p>
       </div>
       <div class="phones">
         <figure><img class="phone" loading="lazy" src="img/dark/traffic.webp?v=5" width="640" height="1391" alt="The route planner for a drive to Santa Monica Pier: distance, driving time, and how many minutes traffic adds, with the road where most of them are."><figcaption><b>Before you go</b>What traffic adds, and where.</figcaption></figure>
         <figure><img class="phone" loading="lazy" src="img/dark/arrival.webp?v=5" width="640" height="1391" alt="During the drive on I-10 West. The bar at the bottom shows the speed, the arrival time, and the minutes and miles left."><figcaption><b>On the way</b>When you arrive, and what is left.</figcaption></figure>
+      </div>
+    </div>
+    <div class="split again">
+      <figure><img class="phone" loading="lazy" src="img/dark/map.webp?v=6" width="640" height="1391" alt="The map around Santa Monica without a route. A few stretches of road are yellow or red, the rest are plain."></figure>
+      <div class="lead">
+        <h3 id="traffic-colors">See the slow parts in color</h3>
+        <p>Your route line shows the traffic ahead, on the phone and in CarPlay. The part you have already driven disappears behind you.</p>
+        <ul class="kinds lines">
+          <li style="--c:var(--route)"><i></i><span><b>Clear.</b> Close to the usual speed.</span></li>
+          <li style="--c:var(--mild)"><i></i><span><b>Slower.</b> Under 85% of the usual speed.</span></li>
+          <li style="--c:var(--heavy)"><i></i><span><b>Heavy.</b> Less than half of it.</span></li>
+        </ul>
+        <p>Without a route, slow roads around you are yellow or red right on the map, also in <a href="#camera-only">Camera Only</a>. Clear roads stay plain.</p>
       </div>
     </div>
   </section>
@@ -240,7 +254,7 @@
       </div>
       <div class="lead">
         <h2>Camera Only, for when you know the way</h2>
-        <p>Tap Camera Only on the map and drive. There is no destination and there are no directions. It shows your speed and watches for cameras.</p>
+        <p>Tap Camera Only on the map and drive. There is no destination and there are no directions. It shows your speed, colors slow roads yellow or red, and watches for cameras.</p>
         <p>It only warns about cameras on the road you are on, in the direction you are driving. One on a street beside you, or across it, stays quiet.</p>
         <p>The warnings are the same as on a route: red with a repeating sound over the limit, green once you slow down. You get them in CarPlay and on the Lock Screen too.</p>
       </div>
@@ -252,6 +266,7 @@
       <div class="lead">
         <h2>Tells you twice before the turn</h2>
         <p>You hear each turn at 0.3 miles and again at 300 feet, whatever your speed. It is a navigation prompt over your music.</p>
+        <p>After each turn you hear what comes next. If that is a mile or more away, it is “Continue on I-5 South for 3.2 miles”.</p>
         <p>Freeways come with their direction, so you hear “I-10 West” and not just “I-10”.</p>
       </div>
       <div class="phones">
@@ -399,7 +414,7 @@
       </div>
     </div>
     <ul class="more">
-      <li><h3 id="rerouting">Finds a new way by itself</h3><p>Miss a turn and it works out the way back, through the stops you still have ahead.</p></li>
+      <li><h3 id="rerouting">Finds a new way by itself</h3><p>Miss a turn and it works out the way back, through the stops you still have ahead, and says the next step at once. If you don’t take the U-turn it asks for, it looks for a way forward instead of asking again, unless that takes over ten minutes longer.</p></li>
       <li><h3 id="closures">Watches for closed roads</h3><p>Closures from Caltrans and LA County are checked again during the drive, and announced when one is on your route.</p></li>
       <li><h3 id="old-numbers">Never shows old numbers as new</h3><p>If updates stop coming, distances and speeds disappear from the card.</p></li>
       <li><h3 id="compass">Three ways to see the map</h3><p>Tap the compass to go from north up, to your direction up, to a tilted view of the road ahead. It remembers your choice.</p></li>
@@ -423,22 +438,22 @@
     <div class="table" role="region" aria-labelledby="data-stored" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">How it was prepared</th></tr></thead><tbody><tr><th scope="row">Streets and places</th><td data-label="From">OpenStreetMap</td><td data-label="How it was prepared">454,000 streets and 1.3 million shops, sights and other places in California, in a list the phone can search as you type</td></tr><tr><th scope="row">Towns and landscapes</th><td data-label="From">OpenStreetMap</td><td data-label="How it was prepared">18,400 towns, mountains, parks, lakes and beaches in California that a drive can go through</td></tr><tr><th scope="row">Good driving roads</th><td data-label="From">OpenStreetMap, drivers’ favorites, and pages about single roads</td><td data-label="How it was prepared">1,534 roads, 11,100 miles, scored for bends, stops, side streets, scenery, lanes, width and pavement. Where the map was unsure, 14 roads were looked up one by one.</td></tr><tr><th scope="row">Gas stations</th><td data-label="From">OpenStreetMap, Overture Maps, state fuel tank permits</td><td data-label="How it was prepared">Compared with each other, so that closed or renamed stations are out</td></tr><tr><th scope="row">Speed cameras</th><td data-label="From">LADOT, SpeedAlertLA and OpenStreetMap</td><td data-label="How it was prepared">241 cameras, for the first start without a connection, and the road up to each one, so Camera Only knows whether you are on it</td></tr><tr><th scope="row">Freeway sensors</th><td data-label="From">Caltrans</td><td data-label="How it was prepared">About 9,500 places where speeds are measured, for the traffic backup</td></tr></tbody></table></div></div>
 
     <div class="topic"><div><h3 id="data-live">Checked live</h3><p>If a list can’t be reached, the app uses the last one it read.</p></div>
-    <div class="table" role="region" aria-labelledby="data-live" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">How often</th></tr></thead><tbody><tr><th scope="row">Road hazards</th><td data-label="From">California Highway Patrol</td><td data-label="How often">When you plan, then every 5 minutes during a drive</td></tr><tr><th scope="row">Road closures</th><td data-label="From">Caltrans and LA County</td><td data-label="How often">When you plan, then every 15 minutes while the app is open or you drive</td></tr><tr><th scope="row">Traffic and arrival time</th><td data-label="From">TomTom, or Caltrans and the Highway Patrol</td><td data-label="How often">When you plan, and whenever the route changes: a missed turn, a gas stop, switching routes</td></tr><tr><th scope="row">Directions</th><td data-label="From">TomTom and OpenStreetMap’s routing servers</td><td data-label="How often">Each time a route is made. This always needs a connection.</td></tr><tr><th scope="row">Speed cameras</th><td data-label="From">LADOT and SpeedAlertLA</td><td data-label="How often">When the app opens and the list is over 6 hours old, or when you pull down on it</td></tr><tr><th scope="row">New streets and places</th><td data-label="From">OpenStreetMap</td><td data-label="How often">Once a day, the first time you open the app</td></tr><tr><th scope="row">Map picture</th><td data-label="From">OpenFreeMap</td><td data-label="How often">As you move around</td></tr></tbody></table></div></div>
+    <div class="table" role="region" aria-labelledby="data-live" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">From</th><th scope="col">How often</th></tr></thead><tbody><tr><th scope="row">Road hazards</th><td data-label="From">California Highway Patrol</td><td data-label="How often">When you plan, then every 5 minutes during a drive</td></tr><tr><th scope="row">Road closures</th><td data-label="From">Caltrans and LA County</td><td data-label="How often">When you plan, then every 15 minutes while the app is open or you drive</td></tr><tr><th scope="row">Traffic and arrival time</th><td data-label="From">TomTom, or Caltrans and the Highway Patrol</td><td data-label="How often">When you plan, at Go if that was over two minutes ago, every 5 minutes during a drive, and whenever the route changes: a missed turn, a gas stop, switching routes</td></tr><tr><th scope="row">Slow roads on the map</th><td data-label="From">TomTom</td><td data-label="How often">While you look at the map without a route, at most every 5 minutes for the same area</td></tr><tr><th scope="row">Directions</th><td data-label="From">TomTom and OpenStreetMap’s routing servers</td><td data-label="How often">Each time a route is made. This always needs a connection.</td></tr><tr><th scope="row">Speed cameras</th><td data-label="From">LADOT and SpeedAlertLA</td><td data-label="How often">When the app opens and the list is over 6 hours old, or when you pull down on it</td></tr><tr><th scope="row">New streets and places</th><td data-label="From">OpenStreetMap</td><td data-label="How often">Once a week, when you open the app</td></tr><tr><th scope="row">Map picture</th><td data-label="From">OpenFreeMap</td><td data-label="How often">As you move around</td></tr></tbody></table></div></div>
 
     <div class="topic"><div><h3 id="data-search">Search, step by step</h3><p>The phone’s own list goes first, then the free sources. The limited ones come last, and only for what is still missing.</p></div>
     <ol class="levels">
       <li><b>The phone’s own list</b>Streets, places and kinds of places, at every letter. Works offline.</li>
       <li><b>By meaning <span class="ai"><svg class="icon"><use href="#spark"/></svg>Apple AI</span></b>Still on the phone, for words the list doesn’t have.</li>
       <li><b>LA County’s address finder</b>House numbers and corners around Los Angeles, when you pause typing. Official, and free.</li>
-      <li><b>TomTom</b>After a slightly longer pause, for addresses and places nobody had yet. The free plan has 2,500 searches a month, so the app spreads them over the days and never asks twice for the same words.</li>
-      <li><b>OpenStreetMap online</b>Only when you press Search, because its servers ask apps not to search while someone types. Highways and their interchanges are the exception: they are looked up here once you pause. TomTom steps in when these servers are busy.</li>
+      <li><b>TomTom</b>After a slightly longer pause, for addresses and places nobody had yet, all over the country. Highways and their interchanges are looked up here first. The free plan has 2,500 searches a month, so the app spreads them over the days and never asks twice for the same words.</li>
+      <li><b>OpenStreetMap online</b>Only when you press Search, because its servers ask apps not to search while someone types. Highways and interchanges that TomTom doesn’t know are the exception: they are looked up here once you pause.</li>
     </ol></div>
 
     <div class="topic"><div><h3 id="data-routing">Routes and traffic</h3><p>The two kinds of routes are planned in different ways.</p></div>
-    <div class="table" role="region" aria-labelledby="data-routing" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">How the way is chosen</th><th scope="col">Backup</th></tr></thead><tbody><tr><th scope="row">Regular</th><td data-label="How the way is chosen">TomTom’s fastest way with live traffic, on freeways and city streets. Then checked for closed and blocked roads, hazards, and lanes for trucks only.</td><td data-label="Backup">OpenStreetMap’s routing server (OSRM) offers up to four ways. The app compares them with freeway speeds from Caltrans and crashes from the Highway Patrol. City streets have no live traffic then.</td></tr><tr><th scope="row">Enthusiast</th><td data-label="How the way is chosen">The app picks from its own good roads by fixed rules: the most enjoyable driving for the extra time, with some variety. OSRM joins them up. TomTom only says how long they take in traffic, and never changes the roads.</td><td data-label="Backup">The same roads, with a driving time that leaves out traffic</td></tr><tr><th scope="row"><a href="#vibe">Vibe to Route</a></th><td data-label="How the way is chosen">Same roads and rules as enthusiast, but it fills the time you asked for and favors roads you haven’t driven lately. For “no freeways”, TomTom joins them up.</td><td data-label="Backup">As for enthusiast. “No freeways” needs TomTom.</td></tr><tr><th scope="row">Around a blocked road</th><td data-label="How the way is chosen">TomTom looks for a way that stays clear of it.</td><td data-label="Backup">A second OpenStreetMap server (Valhalla)</td></tr></tbody></table></div></div>
+    <div class="table" role="region" aria-labelledby="data-routing" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">How the way is chosen</th><th scope="col">Backup</th></tr></thead><tbody><tr><th scope="row">Regular</th><td data-label="How the way is chosen">TomTom’s fastest way with live traffic, on freeways and city streets. Then checked for closed and blocked roads, hazards, and lanes for trucks only.</td><td data-label="Backup">OpenStreetMap’s routing server (OSRM) offers up to four ways. The app compares them with freeway speeds from Caltrans and crashes from the Highway Patrol. City streets have no live traffic then.</td></tr><tr><th scope="row">Enthusiast</th><td data-label="How the way is chosen">The app picks from its own good roads by fixed rules: the most enjoyable driving for the extra time, with some variety. OSRM joins them up. TomTom only says how long they take in traffic, and never changes the roads. After a missed turn, TomTom finds the way back to them.</td><td data-label="Backup">TomTom joins up the good roads. Without it for the traffic, the driving time leaves traffic out.</td></tr><tr><th scope="row"><a href="#vibe">Vibe to Route</a></th><td data-label="How the way is chosen">Same roads and rules as enthusiast, but it fills the time you asked for and favors roads you haven’t driven lately. For “no freeways”, TomTom joins them up.</td><td data-label="Backup">As for enthusiast. “No freeways” needs TomTom.</td></tr><tr><th scope="row">Around a blocked road</th><td data-label="How the way is chosen">TomTom looks for a way that stays clear of it.</td><td data-label="Backup">A second OpenStreetMap server (Valhalla)</td></tr></tbody></table></div></div>
 
     <div class="topic"><div><h3 id="sent">What each service is sent</h3><p>The app has no server of its own and no account. As with any website, these services also see your internet address.</p></div>
-    <div class="table" role="region" aria-labelledby="sent" tabindex="0"><table><thead><tr><th scope="col">Service</th><th scope="col">What it gets</th></tr></thead><tbody><tr><th scope="row">TomTom</th><td data-label="What it gets">Your starting point and stops for a route, points along it for an enthusiast one, or your position and direction when it makes a new one during a drive. For a search, the words and where you are.</td></tr><tr><th scope="row">OpenStreetMap’s routing servers</th><td data-label="What it gets">The points to drive between, and which way you are heading</td></tr><tr><th scope="row">OpenStreetMap’s search</th><td data-label="What it gets">The words you searched for, when you press Search. For a highway, or the corner of two streets, also roughly where you are. For a road you block, its name.</td></tr><tr><th scope="row">LA County’s address finder</th><td data-label="What it gets">The address or corner you type</td></tr><tr><th scope="row">OpenFreeMap</th><td data-label="What it gets">Which part of the map you look at</td></tr><tr><th scope="row">Caltrans, Highway Patrol, LADOT, SpeedAlertLA</th><td data-label="What it gets">Nothing about you. The app downloads their lists and compares them with your route on the phone.</td></tr></tbody></table></div></div>
+    <div class="table" role="region" aria-labelledby="sent" tabindex="0"><table><thead><tr><th scope="col">Service</th><th scope="col">What it gets</th></tr></thead><tbody><tr><th scope="row">TomTom</th><td data-label="What it gets">Your starting point and stops for a route, points along it for an enthusiast one, or your position and direction when it makes a new one during a drive. For a search, the words and where you are. On the map without a route, which part of it you look at.</td></tr><tr><th scope="row">OpenStreetMap’s routing servers</th><td data-label="What it gets">The points to drive between, and which way you are heading</td></tr><tr><th scope="row">OpenStreetMap’s search</th><td data-label="What it gets">The words you searched for, when you press Search. For a highway, or the corner of two streets, also roughly where you are. For a road you block, its name.</td></tr><tr><th scope="row">US Census Bureau</th><td data-label="What it gets">A word from the name of a road you block, and the area it is in, when OpenStreetMap doesn’t answer</td></tr><tr><th scope="row">LA County’s address finder</th><td data-label="What it gets">The address or corner you type</td></tr><tr><th scope="row">OpenFreeMap</th><td data-label="What it gets">Which part of the map you look at</td></tr><tr><th scope="row">Caltrans, Highway Patrol, LADOT, SpeedAlertLA</th><td data-label="What it gets">Nothing about you. The app downloads their lists and compares them with your route on the phone.</td></tr></tbody></table></div></div>
   </section>
 
   <section id="arrive" data-next="Your destination" data-turn="flag" style="margin-bottom:90px">
